@@ -73,18 +73,26 @@ npm run dev
 
 **前端（`web-admin/.env.local`）**
 
-| 变量 | 说明 |
-| --- | --- |
-| `VITE_CLOUDBASE_PUBLISHABLE_KEY` | CloudBase 环境的 publishable key（Web 端初始化用） |
+| 变量 | 说明 | 必需 |
+| --- | --- | --- |
+| `VITE_CLOUDBASE_PUBLISHABLE_KEY` | CloudBase 环境的 publishable key（Web 端初始化用） | 管理后台必需 |
 
 **云函数（在 CloudBase 控制台的函数配置里设置，不要写进代码）**
 
-| 变量 | 说明 |
-| --- | --- |
-| `BAIDU_MAP_AK` | 百度地图开放平台 AK（管理后台选址检索用） |
-| `BAIDU_MAP_SK` | 百度地图 SK，用于 SN 签名校验 |
+| 变量 | 所在的函数 | 说明 | 必需 |
+| --- | --- | --- | --- |
+| `BAIDU_MAP_AK` | `baidu-maps-proxy` | 百度地图开放平台 AK（后台选址检索） | 用该功能时必需 |
+| `BAIDU_MAP_SK` | `baidu-maps-proxy` | 百度地图 SK，用于 SN 签名校验（与 AK 配套） | 同上 |
+| `TENCENT_MAP_KEY` | `admin-catalog` | 腾讯位置服务 key（后台地址解析） | 用该功能时必需 |
+| `APP_ENV_KIND` | `admin-catalog` | `test` / `production`，决定集合命名空间 | 必需 |
 
-> 仓库中不含任何真实密钥。若你要部署到自己的环境，请重新申请 AK/SK 并按上面方式注入。
+> 云开发的运行时临时凭据（`TCB_AUTH_*` / `TENCENTCLOUD_*`）由平台**自动注入**，无需配置。
+> 微信 AppSecret **不需要**——本项目没有任何需要它的服务端接口。
+
+**需要密钥的完整位置清单（含代码行号、缺失后果、轮换建议）见
+[第三方凭据清单](docs/third-party-credentials.md)。**
+
+> 仓库中不含任何真实密钥。若要部署到自己的环境，请申请全新的 AK/SK 与位置服务 key。
 
 ## 测试与门禁
 
