@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """本地 B站 代理，供 web-admin 的「B站一键采集 / 批量导入博主」使用。
 
+⚠️ 使用限制（务必阅读仓库根目录的 DISCLAIMER.md）：
+本脚本仅作为「对接公开 Web 接口」的技术示例随项目归档开源。
+不得用于大规模自动化抓取、商业转售，或绕开平台风控与访问控制；
+必须遵守哔哩哔哩用户协议与适用法律。作者不授权、不鼓励任何违规用法，
+使用产生的责任由使用者自行承担。
+
 仅依赖 Python 标准库。启动方式：
     python scripts/bili-proxy.py            # 默认监听 0.0.0.0:9090
     python scripts/bili-proxy.py --port 8080
