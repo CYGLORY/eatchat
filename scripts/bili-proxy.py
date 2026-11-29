@@ -1,21 +1,33 @@
 #!/usr/bin/env python3
 """本地 B站 代理，供 web-admin 的「B站一键采集 / 批量导入博主」使用。
 
-⚠️ 使用限制（务必阅读仓库根目录的 DISCLAIMER.md）：
-本脚本仅作为「对接公开 Web 接口」的技术示例随项目归档开源。
-不得用于大规模自动化抓取、商业转售，或绕开平台风控与访问控制；
-必须遵守哔哩哔哩用户协议与适用法律。作者不授权、不鼓励任何违规用法，
-使用产生的责任由使用者自行承担。
+## 当前为什么必须用本地代理
+云端爬虫（cloudfunctions/admin-catalog/src/bilibili-fetch.ts）因云函数出站 IP 属
+共享机房网段、被 B 站风控（412 / -412 / -799），目前**不可用**。管理后台已改为
+只调用本代理，不再回退云函数。若要让「云端」可用，需自备一台固定公网 IP、
+未被风控的服务器，把本脚本部署上去，再把后台「代理设置」指向它。
+完整说明见 docs/bilibili-capture.md。
 
-仅依赖 Python 标准库。启动方式：
+## 用法（详细步骤见 docs/bilibili-capture.md）
+仅依赖 Python 标准库（无需 pip install）。启动：
     python scripts/bili-proxy.py            # 默认监听 0.0.0.0:9090
     python scripts/bili-proxy.py --port 8080
-然后在 web-admin 顶部「代理设置」中填写 http://localhost:9090
+然后在 web-admin 的「B站一键采集」页顶部「代理设置」填 http://localhost:9090 并保存，
+可用「测试」按钮探测连通性。地址存在浏览器 localStorage（键 bili_proxy_url）。
+
+⚠️ 本代理无鉴权，仅限本机/内网/临时隧道使用，不要长期暴露在公网。
 
 接口：
     GET /fetch?uid=123            -> { ok:true, data:{ uid,name,avatarUrl,followerCount,platformUrl,latestVideo? } }
     GET /fetch?bvid=BVxxxx        -> 同上（以视频作者身份返回）
     GET /upload-image?url=<图片地址>&dir=bloggers -> { ok:true, data:{ base64, contentType, size } }
+    GET /fetch-image?url=<图片地址>                -> 直接返回图片字节
+
+⚠️ 使用限制（务必阅读仓库根目录的 DISCLAIMER.md）：
+本脚本仅作为「对接公开 Web 接口」的技术示例随项目归档开源。
+不得用于大规模自动化抓取、商业转售，或绕开平台风控与访问控制；
+必须遵守哔哩哔哩用户协议与适用法律。作者不授权、不鼓励任何违规用法，
+使用产生的责任由使用者自行承担。
 """
 import base64
 import hashlib

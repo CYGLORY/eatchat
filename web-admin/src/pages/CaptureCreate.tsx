@@ -768,7 +768,7 @@ const [submitting, setSubmitting] = useState(false);
             style={{ marginBottom: 12 }}
             message={
               <Space direction="vertical" size={4} style={{ width: '100%' }}>
-                <Text>本地代理地址（优先使用，不可用时自动回退云函数）</Text>
+                <Text>本地代理地址（目前仅支持本地代理；云端采集因云函数出口 IP 被风控已停用）</Text>
                 <Space>
                   <Input
                     value={proxyUrl}
