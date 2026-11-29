@@ -1,0 +1,18 @@
+<view class="bloggers safe-bottom">
+  <privacy-authorize />
+  <view class="bloggers__header">
+    <text class="bloggers__title">城市味道地图</text>
+    <text class="bloggers__subtitle">让爱吃会吃的人，替您挑一家好店</text>
+  </view>
+  <view class="bloggers__tools">
+    <view class="bloggers__search"><text class="bloggers__search-icon">⌕</text><input value="{{search}}" placeholder="搜索博主、地区或偏好" bindinput="handleSearch" /></view>
+    <view class="bloggers__follow-filter">
+      <view class="bloggers__follow-tab {{followFilter === 'all' ? 'bloggers__follow-tab--active' : ''}}" data-filter="all" bindtap="handleFollowFilterChange">全部博主</view>
+      <view class="bloggers__follow-tab {{followFilter === 'following' ? 'bloggers__follow-tab--active' : ''}}" data-filter="following" bindtap="handleFollowFilterChange">我的关注</view>
+    </view>
+  </view>
+  <view-state wx:if="{{status !== 'ready'}}" status="{{status}}" message="{{message}}" action-label="{{status === 'empty' ? '清除筛选' : status === 'error' ? '重试' : ''}}" bind:action="handleStateAction" />
+  <view wx:if="{{status === 'ready'}}" class="bloggers__list">
+    <blogger-card wx:for="{{items}}" wx:key="id" blogger="{{item.blogger}}" update-label="{{item.updateLabel}}" bio-label="{{item.bioLabel}}" follower-label="{{item.followerLabel}}" regions-label="{{item.regionsLabel}}" spots="{{item.spots}}" bind:select="handleBloggerSelect" />
+  </view>
+</view>

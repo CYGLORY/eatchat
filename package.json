@@ -1,0 +1,34 @@
+{
+  "name": "eat-what-mini-program",
+  "version": "1.0.52",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"miniprogram/**/*.ts\" \"cloudfunctions/**/*.ts\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" --no-error-on-unmatched-pattern --max-warnings=0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "assets:icons": "node scripts/generate-tabbar-icons.mjs",
+    "assets:content": "node scripts/generate-content-assets.mjs",
+    "assets": "npm run assets:icons && npm run assets:content",
+    "cloud:install": "node scripts/install-cloudfunction-deps.mjs",
+    "cloud:build": "node scripts/build-cloudfunctions.mjs",
+    "cloud:verify": "node scripts/verify-cloud-artifacts.mjs",
+    "cloud:test": "vitest run tests/cloud cloudfunctions",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run cloud:build && npm run cloud:verify"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.1",
+    "eslint": "^9.30.0",
+    "globals": "^16.3.0",
+    "lucide-static": "^0.468.0",
+    "miniprogram-api-typings": "^5.2.3",
+    "sharp": "^0.34.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.35.1",
+    "vitest": "^3.2.4",
+    "wx-server-sdk": "^4.0.2"
+  }
+}

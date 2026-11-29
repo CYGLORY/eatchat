@@ -1,0 +1,5 @@
+<view class="view-state">
+  <view wx:if="{{status === 'loading'}}" class="view-state__spinner" aria-label="加载中"></view>
+  <text class="view-state__title">{{status === 'loading' ? '正在寻找好吃的' : message}}</text>
+  <button wx:if="{{actionLabel}}" class="view-state__action" bindtap="handleAction">{{actionLabel}}</button>
+</view>

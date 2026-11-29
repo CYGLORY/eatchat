@@ -1,0 +1,33 @@
+<view class="my-feedback safe-bottom">
+  <view-state wx:if="{{status !== 'ready'}}" status="{{status}}" message="{{message}}" action-label="{{status === 'error' ? '重试' : ''}}" bind:action="handleRetry" />
+
+  <view wx:if="{{status === 'ready' && items.length === 0}}" class="my-feedback__empty">
+    <text class="my-feedback__empty-icon">✎</text>
+    <text class="my-feedback__empty-title">还没有提交过反馈</text>
+    <text class="my-feedback__empty-hint">在门店详情页可反馈地址、营业时间等问题</text>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="my-feedback__card">
+    <view class="my-feedback__head">
+      <text class="my-feedback__store">{{item.storeName}}</text>
+      <text class="my-feedback__status my-feedback__status--{{item.status}}">{{item.statusLabel}}</text>
+    </view>
+    <view class="my-feedback__meta">
+      <text class="my-feedback__type">{{item.typeLabel}}</text>
+      <text class="my-feedback__time">提交于 {{item.createdAtLabel}}</text>
+    </view>
+    <text class="my-feedback__desc">{{item.description}}</text>
+    <view wx:if="{{item.imagePaths.length}}" class="my-feedback__images">
+      <image wx:for="{{item.imagePaths}}" wx:for-item="img" wx:key="*this" class="my-feedback__image" src="{{img}}" mode="aspectFill" />
+    </view>
+    <view wx:if="{{item.handleNote}}" class="my-feedback__result">
+      <text class="my-feedback__result-label">处理结果</text>
+      <text class="my-feedback__result-note">{{item.handleNote}}</text>
+      <text wx:if="{{item.handledAtLabel}}" class="my-feedback__result-time">{{item.handledAtLabel}}</text>
+    </view>
+    <view wx:elif="{{item.status !== 'pending'}}" class="my-feedback__result">
+      <text class="my-feedback__result-label">处理结果</text>
+      <text wx:if="{{item.handledAtLabel}}" class="my-feedback__result-time">{{item.handledAtLabel}}</text>
+    </view>
+  </view>
+</view>

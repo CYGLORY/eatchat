@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "吃点啥",
+  "usingComponents": {
+    "store-card": "/components/store-card/index",
+    "filter-bar": "/components/filter-bar/index",
+    "view-state": "/components/view-state/index",
+    "store-map": "/components/store-map/index"
+  }
+}

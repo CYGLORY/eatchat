@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "门店详情",
+  "usingComponents": {
+    "favorite-button": "/components/favorite-button/index",
+    "feedback-sheet": "/components/feedback-sheet/index",
+    "view-state": "/components/view-state/index"
+  }
+}

@@ -1,0 +1,5 @@
+.favorite-button { display: inline-flex; align-items: center; justify-content: center; gap: 10rpx; height: 72rpx; padding: 0 28rpx; border: 0; border-radius: 36rpx; color: #17324d; background: #fff; font-size: 26rpx; font-weight: 700; box-shadow: 0 4rpx 14rpx rgba(23,50,77,.1); }
+.favorite-button::after { border: 0; }
+.favorite-button--active { color: #fff; background: #e74955; }
+.favorite-button--compact { width: 64rpx; height: 64rpx; padding: 0; border-radius: 50%; }
+.favorite-button__icon { font-size: 34rpx; }

@@ -1,0 +1,22 @@
+<view class="store-map">
+  <map id="storeMapCanvas" class="store-map__canvas" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{initialScale}}" markers="{{markers}}" bindmarkertap="handleMarkerTap" bindcallouttap="handleCalloutTap" bindregionchange="handleRegionChange">
+    <cover-view slot="callout">
+      <cover-view wx:for="{{callouts}}" wx:for-index="calloutIndex" wx:key="markerId" marker-id="{{item.markerId}}" class="store-map__marker">
+        <cover-view class="store-map__marker-name">{{item.name}}</cover-view>
+        <cover-view class="store-map__marker-avatars">
+          <cover-image wx:for="{{item.avatars}}" wx:for-item="avatar" wx:for-index="avatarIndex" wx:key="id" class="store-map__marker-avatar {{avatarIndex === 0 ? 'store-map__marker-avatar--first' : ''}}" src="{{avatar.avatarPath}}" aria-label="{{avatar.name}}" data-callout-index="{{calloutIndex}}" data-avatar-index="{{avatarIndex}}" binderror="handleAvatarError" />
+          <cover-view wx:if="{{item.overflowCount > 0}}" class="store-map__marker-overflow">+{{item.overflowCount}}</cover-view>
+        </cover-view>
+      </cover-view>
+    </cover-view>
+  </map>
+  <button class="store-map__locate" bindtap="handleLocate" aria-label="定位到大致位置">◎</button>
+  <view wx:if="{{selectedStore}}" class="store-map__summary" bindtap="handleOpenStore">
+    <image class="store-map__image" src="{{selectedStore.imagePath}}" mode="aspectFill" />
+    <view class="store-map__copy">
+      <text class="store-map__name">{{selectedStore.name}}</text>
+      <text class="store-map__address">{{selectedStore.address}}</text>
+    </view>
+    <text class="store-map__arrow">›</text>
+  </view>
+</view>

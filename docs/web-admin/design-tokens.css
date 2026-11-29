@@ -1,0 +1,173 @@
+/* ============================================================
+ * 吃点啥 Web 管理后台 — Design Tokens v1.0.0
+ * 设计师：颜好看 | 2026-08-20
+ * 来源：SPEC.md v1.0 §8（用户已确认）
+ * 图标库：@ant-design/icons（全项目唯一，禁止 emoji 图标）
+ * 说明：所有颜色/间距/圆角/阴影一律经 Token 引用，
+ *       唯一硬编码例外：#fff / #000。
+ * ============================================================ */
+
+:root {
+  /* ===== A1-identity · 主色 ===== */
+  --color-primary:        #0F766E; /* 主色：CTA/选中态/关键数据，每屏≤2处 */
+  --color-primary-hover:  #115E59;
+  --color-primary-active: #134E4A;
+  --color-primary-bg:     #F0FDFA; /* 主色浅底：选中菜单项/状态标签底 */
+
+  /* ===== A1-identity · 中性色（Slate 冷灰阶） ===== */
+  --color-bg:            #F8FAFC; /* 页面背景 */
+  --color-surface:       #FFFFFF; /* 卡片/容器/表格背景 */
+  --color-surface-hover: #F1F5F9; /* 行 hover / 表头底色 */
+  --color-fg:            #0F172A; /* 主文本 */
+  --color-fg-secondary:  #475569; /* 次级文本/表头 */
+  --color-muted:         #64748B; /* 副文本/说明 */
+  --color-meta:          #94A3B8; /* 元数据/占位 */
+  --color-border:        #E2E8F0; /* 默认边框 */
+  --color-border-soft:   #F1F5F9; /* 行分隔线 */
+
+  /* ===== A2 · 语义色 ===== */
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-danger:  #DC2626;
+  --color-info:    #2563EB;
+
+  /* ===== A2 · 效果色 ===== */
+  --color-focus-ring: rgba(15, 118, 110, 0.25); /* 键盘 focus 可见环 */
+
+  /* ===== 字体 ===== */
+  --font-display: 'Inter', 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body:    'Inter', 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
+
+  /* 字号阶梯（8 级） */
+  --text-xs:   12px; /* 辅助文字/Badge */
+  --text-sm:   13px; /* 表格单元格 */
+  --text-base: 14px; /* 正文/表单 */
+  --text-md:   16px; /* 卡片标题 */
+  --text-lg:   18px; /* 区块小标题 */
+  --text-xl:   20px; /* 页面标题 */
+  --text-2xl:  24px; /* 登录页主标题 */
+  --text-3xl:  30px; /* KPI 大数字 */
+
+  /* 字重/行高/字距 */
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold:600;
+  --leading-body:    1.6;
+  --leading-title:   1.3;
+  --leading-display: 1.2;
+  --tracking-title:  -0.02em;
+  --tracking-caps:    0.06em;
+
+  /* ===== 间距（4px 网格） ===== */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ===== 圆角 ===== */
+  --radius-xs:   4px;    /* Badge/Tag */
+  --radius-sm:   6px;    /* 按钮/输入框（AntD 默认） */
+  --radius-md:   8px;    /* 卡片/弹窗 */
+  --radius-lg:   12px;   /* 大容器/导入拖拽区 */
+  --radius-full: 9999px; /* 头像/开关 */
+
+  /* ===== 阴影（克制使用，默认以边框分层） ===== */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.12);
+
+  /* ===== 布局 ===== */
+  --layout-sidebar-width: 240px;
+  --layout-header-height: 56px;
+  --layout-content-padding: 24px;
+  --layout-container-max: 1440px;
+  --layout-table-row:   48px; /* 表格行（舒适） */
+  --layout-table-compact: 40px; /* 导入预览等密集表格 */
+  --layout-control-height: 32px; /* AntD 控件高度 */
+
+  /* ===== 动效 ===== */
+  --motion-fast: 100ms; /* 即时反馈 */
+  --motion-base: 150ms; /* 确认/悬停（收敛值） */
+  --motion-slow: 200ms; /* 内容进入 */
+}
+
+/* ============================================================
+ * Ant Design 5 ConfigProvider 主题映射（供前端 import 使用）
+ * 用法：在 <ConfigProvider theme={{ token: antdToken }}> 传入
+ * ============================================================
+ * const antdToken = {
+ *   colorPrimary:         '#0F766E',
+ *   colorPrimaryHover:    '#115E59',
+ *   colorPrimaryActive:   '#134E4A',
+ *   colorPrimaryBg:       '#F0FDFA',
+ *   colorSuccess:         '#16A34A',
+ *   colorWarning:         '#D97706',
+ *   colorError:           '#DC2626',
+ *   colorInfo:            '#2563EB',
+ *   colorBgLayout:        '#F8FAFC',
+ *   colorBgContainer:     '#FFFFFF',
+ *   colorBgElevated:      '#FFFFFF',
+ *   colorText:            '#0F172A',
+ *   colorTextSecondary:   '#475569',
+ *   colorTextTertiary:    '#64748B',
+ *   colorTextQuaternary:  '#94A3B8',
+ *   colorBorder:          '#E2E8F0',
+ *   colorBorderSecondary: '#F1F5F9',
+ *   borderRadius:         6,
+ *   borderRadiusLG:       8,
+ *   controlHeight:        32,
+ *   fontFamily:           "'Inter', 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif",
+ *   fontSize:             14,
+ *   fontSizeSM:           13,
+ *   motionDurationMid:    '150ms',
+ * };
+ * ============================================================ */
+
+/* ============================================================
+ * 全局基础样式（在入口 css 引入）
+ * ============================================================ */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 数字列等宽对齐（粉丝数/均价/时间戳） */
+.num,
+.ant-table .ant-table-cell-num,
+td.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 键盘可访问：可见 focus 环 */
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+/* 尊重系统减弱动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "博主",
+  "usingComponents": {
+    "blogger-card": "/components/blogger-card/index",
+    "view-state": "/components/view-state/index"
+  }
+}

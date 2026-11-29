@@ -1,0 +1,68 @@
+<wxs module="followerFmt">
+function short(num) {
+  if (num === null || num === undefined) return '0';
+  if (num < 10000) return String(num);
+  var s = (num / 10000).toFixed(1);
+  if (s.indexOf('.0') >= 0) s = s.substring(0, s.length - 2);
+  return s + 'w';
+}
+module.exports = { short: short };
+</wxs>
+<view class="blogger-detail safe-bottom">
+  <privacy-authorize />
+  <view-state wx:if="{{status !== 'ready'}}" status="{{status}}" message="{{message}}" action-label="{{status === 'error' ? '重试' : ''}}" bind:action="loadBlogger" />
+  <block wx:if="{{status === 'ready'}}">
+    <view class="blogger-detail__hero">
+      <image class="blogger-detail__avatar" src="{{blogger.avatarPath}}" mode="aspectFill" />
+      <view class="blogger-detail__hero-main">
+        <text class="blogger-detail__name">{{blogger.name}}</text>
+        <view wx:if="{{spots.length}}" class="blogger-detail__spots">
+          <text wx:for="{{spots}}" wx:key="*this" class="blogger-detail__spot">{{item}}</text>
+        </view>
+      </view>
+      <button class="blogger-detail__follow {{following ? 'blogger-detail__follow--following' : ''}}" disabled="{{followBusy}}" bindtap="handleFollowTap">{{following ? '已关注' : '关注'}}</button>
+    </view>
+
+    <view class="blogger-detail__stats">
+      <view class="blogger-detail__stat">
+        <text class="blogger-detail__stat-value">{{followerFmt.short(stats.followers)}}</text>
+        <text class="blogger-detail__stat-label">粉丝</text>
+      </view>
+      <view class="blogger-detail__stat">
+        <text class="blogger-detail__stat-value">{{stats.cityCount}}</text>
+        <text class="blogger-detail__stat-label">城市</text>
+      </view>
+      <view class="blogger-detail__stat">
+        <text class="blogger-detail__stat-value">{{stats.visitCount}}</text>
+        <text class="blogger-detail__stat-label">探店</text>
+      </view>
+    </view>
+
+    <view class="blogger-detail__search">
+      <text class="blogger-detail__search-icon">⌕</text>
+      <input class="blogger-detail__search-input" value="{{search}}" placeholder="搜索城市或者标题..." confirm-type="search" bindinput="handleSearch" />
+    </view>
+
+    <view class="blogger-detail__tabs">
+      <view class="blogger-detail__tab {{activeTab === 'list' ? 'blogger-detail__tab--active' : ''}}" data-tab="list" bindtap="handleTabChange">列表</view>
+      <view class="blogger-detail__tab {{activeTab === 'nearby' ? 'blogger-detail__tab--active' : ''}}" data-tab="nearby" bindtap="handleTabChange">附近</view>
+      <view class="blogger-detail__tab {{activeTab === 'map' ? 'blogger-detail__tab--active' : ''}}" data-tab="map" bindtap="handleTabChange">地图</view>
+    </view>
+
+    <block wx:if="{{activeTab === 'list' || activeTab === 'nearby'}}">
+      <view wx:if="{{filteredItems.length === 0}}" class="blogger-detail__empty">暂无探店</view>
+      <view wx:else class="blogger-detail__grid">
+        <store-card wx:for="{{filteredItems}}" wx:key="id" store="{{item.store}}" price-label="{{item.priceLabel}}" blogger-id="{{blogger.id}}" favorite="{{item.favorite}}" cover-path="{{item.coverPath}}" distance-label="{{item.distanceLabel}}" bind:select="handleStoreSelect" bind:favorite="handleFavorite" />
+      </view>
+    </block>
+
+    <block wx:elif="{{activeTab === 'map'}}">
+      <view class="blogger-detail__map-meta">
+        <text class="blogger-detail__map-center">地图中心：{{mapCenter.name}}</text>
+        <text wx:if="{{locationDenied}}" class="blogger-detail__map-hint">未获得定位，显示已收录门店位置</text>
+      </view>
+      <view wx:if="{{filteredItems.length === 0}}" class="blogger-detail__empty">暂无探店地图</view>
+      <store-map wx:else class="blogger-detail__map" items="{{mapItems}}" latitude="{{mapCenter.latitude}}" longitude="{{mapCenter.longitude}}" selected-store-id="{{selectedStoreId}}" bind:locate="handleLocate" bind:select-store="handleMapSelect" bind:open-store="handleStoreSelect" />
+    </block>
+  </block>
+</view>

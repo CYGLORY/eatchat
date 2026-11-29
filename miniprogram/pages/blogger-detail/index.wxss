@@ -1,0 +1,31 @@
+.blogger-detail { min-height: 100vh; padding: 28rpx 24rpx 36rpx; }
+.blogger-detail__hero { display: flex; align-items: center; gap: 24rpx; padding: 28rpx 24rpx; border-radius: 24rpx; background: #fff; box-shadow: 0 2rpx 12rpx rgba(23,50,77,.06); }
+.blogger-detail__avatar { flex: 0 0 auto; width: 128rpx; height: 128rpx; border-radius: 50%; background: #fff8bd; }
+.blogger-detail__hero-main { flex: 1; min-width: 0; }
+.blogger-detail__name { display: block; color: #17201b; font-size: 38rpx; line-height: 50rpx; font-weight: 800; }
+.blogger-detail__spots { display: flex; flex-wrap: wrap; gap: 8rpx; margin-top: 12rpx; }
+.blogger-detail__spot { padding: 4rpx 14rpx; border-radius: 18rpx; color: #3b6d11; background: #eaf3de; font-size: 21rpx; line-height: 30rpx; }
+.blogger-detail__follow { flex: 0 0 auto; padding: 12rpx 32rpx; border: 0; border-radius: 28rpx; color: #fff; background: #c22d3d; font-size: 25rpx; line-height: 32rpx; }
+.blogger-detail__follow::after { border: 0; }
+/* 已关注态：白底描边，与未关注的红底实心区分 */
+.blogger-detail__follow--following { color: #c22d3d; background: #fff; border: 2rpx solid #c22d3d; }
+.blogger-detail__follow[disabled] { opacity: .6; }
+.blogger-detail__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12rpx; margin-top: 24rpx; padding: 28rpx 24rpx; border-radius: 24rpx; background: #fff; box-shadow: 0 2rpx 12rpx rgba(23,50,77,.06); }
+.blogger-detail__stat { display: flex; flex-direction: column; align-items: center; gap: 8rpx; }
+.blogger-detail__stat-value { color: #c22d3d; font-size: 38rpx; line-height: 48rpx; font-weight: 800; }
+.blogger-detail__stat:nth-child(2) .blogger-detail__stat-value { color: #2f8a3c; }
+.blogger-detail__stat-label { color: #69716d; font-size: 22rpx; line-height: 30rpx; }
+.blogger-detail__search { display: flex; align-items: center; gap: 12rpx; margin-top: 24rpx; padding: 18rpx 24rpx; border-radius: 36rpx; background: #fff; box-shadow: 0 2rpx 12rpx rgba(23,50,77,.06); }
+.blogger-detail__search-icon { color: #869088; font-size: 28rpx; }
+.blogger-detail__search-input { flex: 1; min-width: 0; color: #17201b; font-size: 26rpx; }
+.blogger-detail__tabs { display: flex; gap: 16rpx; margin: 28rpx 0 18rpx; }
+.blogger-detail__tab { flex: 1; padding: 18rpx 0; border-radius: 36rpx; color: #17201b; background: #e9eae3; font-size: 28rpx; line-height: 36rpx; text-align: center; }
+.blogger-detail__tab--active { color: #c22d3d; background: #fff; box-shadow: 0 2rpx 12rpx rgba(23,50,77,.08); font-weight: 700; }
+.blogger-detail__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18rpx; }
+.blogger-detail__grid .store-card { margin-bottom: 0; }
+.blogger-detail__empty { padding: 60rpx 0; color: #869088; font-size: 25rpx; text-align: center; }
+.blogger-detail__map { position: relative; display: block; width: 100%; height: 70vh; border-radius: 18rpx; overflow: hidden; }
+/* 地图中心来源说明：模糊定位 / 已收录门店位置 */
+.blogger-detail__map-meta { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; margin-bottom: 14rpx; }
+.blogger-detail__map-center { color: #52605a; font-size: 24rpx; line-height: 34rpx; }
+.blogger-detail__map-hint { flex: 0 1 auto; color: #d4780f; font-size: 22rpx; line-height: 30rpx; text-align: right; }

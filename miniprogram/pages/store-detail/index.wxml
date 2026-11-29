@@ -1,0 +1,122 @@
+<wxs module="dateFmt">
+module.exports = {
+  format: function(ts) {
+    if (!ts) return '';
+    var d = getDate(ts);
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return y + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+  }
+};
+</wxs>
+<view class="detail safe-bottom">
+  <view-state wx:if="{{status !== 'ready'}}" status="{{status}}" message="{{message}}" action-label="{{status === 'error' ? '重试' : ''}}" bind:action="loadStore" />
+  <block wx:if="{{status === 'ready'}}">
+    <text wx:if="{{heroTitle}}" class="detail__title">{{heroTitle}}</text>
+
+    <view class="detail__player" bindtap="handleCopyHeroBvid">
+      <image wx:if="{{!heroCoverBroken}}" class="detail__player-cover" src="{{storeCoverPath || store.imagePath}}" mode="aspectFill" binderror="handleHeroCoverError" />
+    <view wx:else class="detail__player-cover detail__player-cover-placeholder">
+      <text class="detail__player-cover-placeholder-text">暂无图片</text>
+    </view>
+
+    </view>
+
+    <view class="detail__tabs">
+      <view class="detail__tab {{activeTab === 'shop' ? 'detail__tab--active' : ''}}" data-tab="shop" bindtap="handleTabChange">店铺</view>
+    </view>
+
+    <block wx:if="{{activeTab === 'shop'}}">
+      <view wx:for="{{shopCards}}" wx:key="store.id" class="detail__shop-card">
+        <view class="detail__shop-head">
+          <text class="detail__shop-name">🏠 {{item.store.name}}</text>
+          <button class="detail__shop-locate" catchtap="handleShopLocate" data-store-id="{{item.store.id}}">📍 导航地址</button>
+        </view>
+        <view class="detail__shop-row">
+          <text class="detail__shop-icon">📍</text>
+          <text class="detail__shop-address">{{item.store.address}}</text>
+        </view>
+        <view class="detail__shop-chips">
+          <text wx:if="{{item.priceLabel}}" class="detail__shop-chip detail__shop-chip--price">{{item.priceLabel}}</text>
+          <text wx:for="{{item.tagList}}" wx:key="*this" class="detail__shop-chip">{{item}}</text>
+        </view>
+        <view wx:if="{{item.store.businessHours}}" class="detail__shop-row">
+          <text class="detail__shop-icon">⏰</text>
+          <text class="detail__shop-hours">营业时间：{{item.store.businessHours}}</text>
+        </view>
+        <view class="detail__shop-divider" />
+        <view class="detail__meta-row">
+          <text class="detail__meta-label">发布时间</text>
+          <text class="detail__meta-value">{{dateFmt.format(item.publishedAt)}}</text>
+        </view>
+        <view class="detail__shop-divider" />
+        <view class="detail__shop-actions">
+          <button class="detail__shop-action" open-type="share" bindtap="onShareTap" data-store-id="{{item.store.id}}" data-store-name="{{item.store.name}}" data-store-cover="{{item.store.imagePath}}">
+            <text class="detail__shop-action-icon">↗</text>
+            <text class="detail__shop-action-label">分享</text>
+          </button>
+          <button class="detail__shop-action" catchtap="handleFeedback" data-store-id="{{item.store.id}}" data-store-name="{{item.store.name}}">
+            <text class="detail__shop-action-icon">⊘</text>
+            <text class="detail__shop-action-label">反馈</text>
+          </button>
+          <button class="detail__shop-want" bindtap="handleShopWant" data-store-id="{{item.store.id}}">{{item.favorite ? '✓ 已想去' : '♥ 想去'}}</button>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{otherBloggerCards.length}}" class="detail__visitors">
+      <text class="detail__visitors-title">都来过</text>
+      <view class="detail__visitors-row" catchtap="handleOpenBloggerSheet">
+        <view class="detail__visitors-avatars">
+          <view wx:for="{{otherBloggerPreview}}" wx:key="bloggerId" class="detail__visitor-avatar">
+            <image wx:if="{{!bloggerAvatarBroken[index]}}" class="detail__visitor-avatar-image" src="{{item.avatarPath}}" mode="aspectFill" lazy-load binderror="handleBloggerAvatarError" data-index="{{index}}" />
+            <view wx:else class="detail__visitor-avatar-placeholder"></view>
+          </view>
+          <text wx:if="{{otherBloggerOverflowCount}}" class="detail__visitor-overflow">+{{otherBloggerOverflowCount}}</text>
+        </view>
+        <view class="detail__visitors-tip">
+          <text class="detail__visitors-hint">点击查看他们的探店</text>
+          <text class="detail__visitors-arrow">›</text>
+        </view>
+      </view>
+      <text wx:if="{{otherBloggerNamesLabel}}" class="detail__visitors-names">{{otherBloggerNamesLabel}}</text>
+    </view>
+  </block>
+
+  <view wx:if="{{showBloggerSheet}}" class="detail__blogger-sheet">
+    <view class="detail__blogger-mask" bindtap="handleCloseBloggerSheet" />
+    <view class="detail__blogger-panel" catchtap="handleSheetTap">
+      <view class="detail__blogger-head">
+        <text class="detail__blogger-heading">都来过</text>
+        <text class="detail__blogger-head-count">{{otherBloggerCards.length}} 位博主</text>
+        <text class="detail__blogger-close" bindtap="handleCloseBloggerSheet">✕</text>
+      </view>
+      <text wx:if="{{store}}" class="detail__blogger-store">{{store.name}}</text>
+      <scroll-view class="detail__blogger-scroll" scroll-y>
+        <view wx:for="{{otherBloggerCards}}" wx:key="bloggerId" class="detail__blogger-card" data-blogger-id="{{item.bloggerId}}" bindtap="handleBloggerCardTap">
+          <image wx:if="{{!sheetCoverBroken[index]}}" class="detail__blogger-cover" src="{{item.coverPath}}" mode="aspectFill" lazy-load binderror="handleSheetCoverError" data-index="{{index}}" />
+          <view wx:else class="detail__blogger-cover detail__blogger-cover-placeholder">
+            <text class="detail__blogger-cover-text">暂无图片</text>
+          </view>
+          <view class="detail__blogger-body">
+            <view class="detail__blogger-title-row">
+              <text class="detail__blogger-name">{{item.name}}</text>
+              <text class="detail__blogger-followers">{{item.followerLabel}}</text>
+            </view>
+            <text class="detail__blogger-regions">{{item.regionsLabel}}</text>
+            <text class="detail__blogger-video">{{item.titleLabel}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <feedback-sheet
+    visible="{{showFeedbackSheet}}"
+    store-name="{{feedbackStoreName}}"
+    submitting="{{feedbackSubmitting}}"
+    bind:close="handleFeedbackClose"
+    bind:submit="handleFeedbackSubmit"
+  />
+</view>

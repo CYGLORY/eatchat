@@ -1,0 +1,3 @@
+<view class="filter-bar">
+  <button wx:for="{{options}}" wx:key="value" class="filter-bar__item {{value === item.value ? 'filter-bar__item--active' : ''}}" data-value="{{item.value}}" bindtap="handleChange">{{item.label}}</button>
+</view>

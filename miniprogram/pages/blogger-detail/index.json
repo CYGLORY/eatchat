@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "博主详情",
+  "usingComponents": {
+    "store-card": "/components/store-card/index",
+    "store-map": "/components/store-map/index",
+    "view-state": "/components/view-state/index"
+  }
+}

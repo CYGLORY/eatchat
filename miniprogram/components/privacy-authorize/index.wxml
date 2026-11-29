@@ -1,0 +1,11 @@
+<view wx:if="{{visible}}" class="privacy-mask">
+  <view class="privacy-dialog">
+    <view class="privacy-title">隐私授权请求</view>
+    <view class="privacy-body">为向你推荐附近的探店门店，我们需要获取你的模糊位置。请先阅读并同意{{contractName}}后再继续使用。</view>
+    <view class="privacy-contract" bindtap="openContract">查看{{contractName}}</view>
+    <view class="privacy-actions">
+      <button class="privacy-btn privacy-btn--refuse" bindtap="onRefuse">拒绝</button>
+      <button class="privacy-btn privacy-btn--agree" bindtap="onAgree">同意</button>
+    </view>
+  </view>
+</view>

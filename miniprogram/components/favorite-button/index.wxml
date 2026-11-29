@@ -1,0 +1,4 @@
+<button class="favorite-button {{favorite ? 'favorite-button--active' : ''}} {{compact ? 'favorite-button--compact' : ''}}" loading="{{pending}}" disabled="{{pending}}" bindtap="handleToggle" aria-label="{{favorite ? '取消想去' : '加入想去'}}">
+  <text class="favorite-button__icon">{{favorite ? '♥' : '♡'}}</text>
+  <text wx:if="{{!compact}}">{{favorite ? '已想去' : '想去'}}</text>
+</button>

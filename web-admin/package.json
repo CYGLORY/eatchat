@@ -1,0 +1,37 @@
+{
+  "name": "eatchat-web-admin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" --max-warnings=0",
+    "predeploy": "node ../scripts/verify-web-admin-dist.mjs .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.5.1",
+    "@cloudbase/js-sdk": "^3.2.0",
+    "antd": "^5.22.0",
+    "dayjs": "^1.11.13",
+    "p-limit": "4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "element-china-area-data": "^6.1.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.13.0",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.18.1",
+    "vite": "^5.4.11"
+  }
+}

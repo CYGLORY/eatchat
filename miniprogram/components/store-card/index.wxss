@@ -1,0 +1,23 @@
+.store-card { display: block; width: 100%; overflow: hidden; background: #fff; border-radius: 12rpx; box-shadow: 0 6rpx 20rpx rgba(23, 50, 77, .08); }
+.store-card__media { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #eef0ed; }
+.store-card__image { width: 100%; height: 100%; display: block; }
+.store-card__media-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #eef0ed; }
+.store-card__media-placeholder-text { color: #8a938e; font-size: 24rpx; }
+.store-card__heart { position: absolute; top: 12rpx; right: 12rpx; width: 56rpx; height: 56rpx; padding: 0; border: 0; border-radius: 50%; line-height: 56rpx; font-size: 36rpx; color: #17324d; background: rgba(255,255,255,.92); }
+.store-card__heart::after { border: 0; }
+.store-card__heart--active { color: #e74955; }
+.store-card__body { padding: 16rpx; }
+.store-card__name { display: block; font-size: 28rpx; line-height: 36rpx; font-weight: 700; }
+.store-card__distance { display: inline-block; margin: 8rpx 8rpx 0 0; padding: 2rpx 12rpx; border-radius: 999rpx; background: #fff8bd; color: #e74955; font-size: 22rpx; line-height: 32rpx; font-weight: 700; }
+.store-card__meta { display: block; margin-top: 8rpx; color: #69716d; font-size: 22rpx; line-height: 30rpx; }
+/* 博主信息区：整行可点（跳博主主页），内部头像 + 昵称 + 箭头 */
+.store-card__blogger { display: flex; align-items: center; gap: 10rpx; margin-top: 10rpx; color: #315d52; font-size: 22rpx; line-height: 30rpx; }
+.store-card__blogger-avatar { flex: 0 0 auto; width: 44rpx; height: 44rpx; border-radius: 50%; display: block; background: #eef0ed; }
+.store-card__blogger-avatar--placeholder { background: #eef0ed; }
+.store-card__blogger-name { flex: 1; min-width: 0; color: #315d52; font-size: 22rpx; line-height: 30rpx; }
+.store-card__blogger-arrow { flex: 0 0 auto; color: #869088; font-size: 26rpx; line-height: 30rpx; }
+.store-card__status { display: flex; align-items: center; justify-content: space-between; padding: 0 16rpx 16rpx; }
+.store-card__status-chip { padding: 4rpx 18rpx; border-radius: 999rpx; font-size: 22rpx; }
+.store-card__status-chip--want { color: #d4780f; background: #fff4e6; }
+.store-card__status-chip--visited { color: #1f9d55; background: #e8f7ec; }
+.store-card__status-btn { padding: 8rpx 22rpx; border: 2rpx solid #e74955; border-radius: 999rpx; color: #e74955; font-size: 22rpx; }

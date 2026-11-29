@@ -1,0 +1,4 @@
+.filter-bar { display: flex; gap: 12rpx; overflow-x: auto; }
+.filter-bar__item { flex: 0 0 auto; min-width: 112rpx; height: 60rpx; padding: 0 24rpx; border: 2rpx solid rgba(23,50,77,.1); border-radius: 30rpx; line-height: 56rpx; color: #69716d; background: rgba(255,255,255,.86); font-size: 24rpx; }
+.filter-bar__item::after { border: 0; }
+.filter-bar__item--active { color: #fff; border-color: #e74955; background: #e74955; font-weight: 700; }

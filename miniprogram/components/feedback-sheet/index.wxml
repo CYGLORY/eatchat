@@ -1,0 +1,44 @@
+<view wx:if="{{visible}}" class="feedback-sheet">
+  <view class="feedback-sheet__mask" bindtap="handleClose" />
+  <view class="feedback-sheet__panel" catchtap="handleSheetTap">
+    <view class="feedback-sheet__header">
+      <text class="feedback-sheet__title">反馈门店信息</text>
+      <text class="feedback-sheet__close" bindtap="handleClose">✕</text>
+    </view>
+    <text wx:if="{{storeName}}" class="feedback-sheet__store">{{storeName}}</text>
+
+    <view class="feedback-sheet__types">
+      <view
+        wx:for="{{typeOptions}}"
+        wx:key="value"
+        class="feedback-sheet__type {{activeType === item.value ? 'feedback-sheet__type--active' : ''}}"
+        data-type="{{item.value}}"
+        bindtap="handleSelectType"
+      >{{item.label}}</view>
+    </view>
+
+    <textarea
+      class="feedback-sheet__input"
+      value="{{description}}"
+      placeholder="请描述具体问题，例如正确地址或营业时间"
+      maxlength="{{maxDescription}}"
+      bindinput="handleDescriptionInput"
+    />
+    <text class="feedback-sheet__count">{{description.length}}/{{maxDescription}}</text>
+
+    <view class="feedback-sheet__images">
+      <view wx:for="{{images}}" wx:key="*this" class="feedback-sheet__image-item">
+        <image class="feedback-sheet__image" src="{{item}}" mode="aspectFill" />
+        <text class="feedback-sheet__image-remove" data-index="{{index}}" bindtap="handleRemoveImage">✕</text>
+      </view>
+      <view wx:if="{{canAddImage}}" class="feedback-sheet__image-add" bindtap="handleChooseImage">
+        <text class="feedback-sheet__image-add-icon">＋</text>
+        <text class="feedback-sheet__image-add-label">图片</text>
+      </view>
+    </view>
+
+    <button class="feedback-sheet__submit" disabled="{{submitting}}" bindtap="handleSubmit">
+      {{submitting ? '提交中…' : '提交反馈'}}
+    </button>
+  </view>
+</view>

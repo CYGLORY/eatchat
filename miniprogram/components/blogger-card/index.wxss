@@ -1,0 +1,9 @@
+.blogger-card { display: flex; gap: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 6rpx 20rpx rgba(23,50,77,.07); }
+.blogger-card__avatar { flex: 0 0 auto; width: 112rpx; height: 112rpx; border-radius: 50%; background: #fff8bd; }
+.blogger-card__avatar-placeholder { background: #eef0ed; }
+.blogger-card__content { min-width: 0; flex: 1; }
+.blogger-card__heading { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.blogger-card__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 30rpx; font-weight: 700; }
+.blogger-card__time { flex: 0 0 auto; color: #69716d; font-size: 22rpx; }
+.blogger-card__bio, .blogger-card__meta { display: block; margin-top: 10rpx; color: #69716d; font-size: 24rpx; line-height: 34rpx; }
+.blogger-card__meta { color: #315d52; font-size: 22rpx; }

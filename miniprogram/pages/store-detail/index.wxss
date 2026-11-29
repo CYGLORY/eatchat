@@ -1,0 +1,64 @@
+.detail { min-height: 100vh; }
+.detail__title { display: block; padding: 28rpx 24rpx 16rpx; color: #17201b; font-size: 36rpx; line-height: 50rpx; font-weight: 800; }
+.detail__player { position: relative; margin: 0 24rpx 28rpx; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16rpx; background: #000; }
+.detail__player-cover { width: 100%; height: 100%; display: block; }
+.detail__player-cover-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #eef0ed; }
+.detail__player-cover-placeholder-text { color: #8a938e; font-size: 28rpx; }
+.detail__tabs { display: flex; gap: 16rpx; padding: 0 24rpx; margin-bottom: 24rpx; }
+.detail__tab { flex: 1; padding: 14rpx 0; color: #4f5753; font-size: 28rpx; line-height: 36rpx; text-align: center; border-bottom: 4rpx solid transparent; }
+.detail__tab--active { color: #c22d3d; border-bottom-color: #c22d3d; font-weight: 700; }
+.detail__shop-card { margin: 0 24rpx 18rpx; padding: 24rpx; border-radius: 18rpx; background: #fff; box-shadow: 0 2rpx 12rpx rgba(23,50,77,.06); }
+.detail__shop-head { display: flex; align-items: center; gap: 16rpx; margin-bottom: 16rpx; }
+.detail__shop-name { flex: 1; min-width: 0; color: #17201b; font-size: 32rpx; line-height: 44rpx; font-weight: 800; }
+.detail__shop-row { display: flex; align-items: flex-start; gap: 12rpx; margin-top: 12rpx; }
+.detail__shop-icon { flex: 0 0 auto; color: #c22d3d; font-size: 30rpx; }
+.detail__shop-address { flex: 1; color: #4f5753; font-size: 26rpx; line-height: 38rpx; }
+.detail__shop-chips { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 18rpx; }
+.detail__shop-chip { padding: 6rpx 18rpx; border-radius: 18rpx; color: #4f5753; background: #f0f1ec; font-size: 24rpx; }
+.detail__shop-chip--price { color: #c22d3d; background: rgba(194,45,61,.08); font-weight: 700; }
+.detail__shop-hours { flex: 1; color: #4f5753; font-size: 26rpx; line-height: 38rpx; }
+.detail__shop-locate { flex: 0 0 auto; padding: 12rpx 22rpx; border: 0; border-radius: 28rpx; color: #fff; background: #c22d3d; font-size: 24rpx; line-height: 32rpx; }
+.detail__shop-locate::after { border: 0; }
+.detail__shop-divider { height: 1rpx; margin: 24rpx -24rpx 0; background: #f0f1ec; }
+.detail__meta-row { display: flex; align-items: center; justify-content: space-between; margin-top: 24rpx; }
+.detail__meta-label { color: #69716d; font-size: 24rpx; }
+.detail__meta-value { color: #17201b; font-size: 26rpx; }
+.detail__shop-actions { display: flex; align-items: center; gap: 20rpx; margin-top: 0; padding-top: 24rpx; }
+.detail__shop-action { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4rpx; padding: 8rpx 16rpx; border: 0; color: #4f5753; background: transparent; }
+.detail__shop-action::after { border: 0; }
+.detail__shop-action-icon { font-size: 32rpx; line-height: 40rpx; }
+.detail__shop-action-label { font-size: 20rpx; line-height: 28rpx; }
+.detail__shop-want { flex: 1; padding: 22rpx 0; border: 0; border-radius: 36rpx; color: #fff; background: #c22d3d; font-size: 30rpx; font-weight: 700; }
+.detail__shop-want::after { border: 0; }
+.detail__empty { padding: 60rpx 0; color: #869088; font-size: 25rpx; text-align: center; }
+.detail__visitors { margin: 0 24rpx 18rpx; padding: 24rpx; border-radius: 18rpx; background: #fff; box-shadow: 0 2rpx 12rpx rgba(23,50,77,.06); }
+.detail__visitors-title { display: block; color: #17201b; font-size: 30rpx; line-height: 42rpx; font-weight: 800; }
+.detail__visitors-row { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; margin-top: 20rpx; }
+.detail__visitors-avatars { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; }
+.detail__visitor-avatar { width: 72rpx; height: 72rpx; margin-right: -18rpx; border-radius: 50%; overflow: hidden; border: 4rpx solid #fff; background: #fff8bd; }
+.detail__visitor-avatar-image { width: 100%; height: 100%; display: block; }
+.detail__visitor-avatar-placeholder { width: 100%; height: 100%; background: #eef0ed; }
+.detail__visitor-overflow { flex: 0 0 auto; margin-left: 30rpx; padding: 4rpx 16rpx; border-radius: 999rpx; color: #4f5753; background: #f0f1ec; font-size: 22rpx; line-height: 30rpx; }
+.detail__visitors-tip { flex: 0 0 auto; display: flex; align-items: center; gap: 6rpx; }
+.detail__visitors-hint { color: #c22d3d; font-size: 24rpx; line-height: 34rpx; }
+.detail__visitors-arrow { color: #c22d3d; font-size: 32rpx; line-height: 34rpx; }
+.detail__visitors-names { display: block; margin-top: 20rpx; color: #69716d; font-size: 24rpx; line-height: 34rpx; }
+.detail__blogger-sheet { position: fixed; inset: 0; z-index: 900; }
+.detail__blogger-mask { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+.detail__blogger-panel { position: absolute; left: 0; right: 0; bottom: 0; padding: 32rpx 24rpx calc(32rpx + env(safe-area-inset-bottom)); border-radius: 24rpx 24rpx 0 0; background: #fff; box-sizing: border-box; }
+.detail__blogger-head { display: flex; align-items: center; gap: 16rpx; }
+.detail__blogger-heading { color: #17201b; font-size: 34rpx; line-height: 46rpx; font-weight: 800; }
+.detail__blogger-head-count { flex: 1; min-width: 0; color: #869088; font-size: 24rpx; }
+.detail__blogger-close { flex: 0 0 auto; padding: 8rpx 16rpx; color: #999; font-size: 32rpx; }
+.detail__blogger-store { display: block; margin-top: 8rpx; color: #888; font-size: 26rpx; line-height: 36rpx; }
+.detail__blogger-scroll { max-height: 60vh; margin-top: 24rpx; }
+.detail__blogger-card { display: flex; align-items: center; gap: 20rpx; padding: 16rpx 0; border-bottom: 1rpx solid #f0f1ec; }
+.detail__blogger-cover { flex: 0 0 auto; width: 160rpx; height: 120rpx; border-radius: 12rpx; display: block; background: #eef0ed; }
+.detail__blogger-cover-placeholder { display: flex; align-items: center; justify-content: center; }
+.detail__blogger-cover-text { color: #8a938e; font-size: 22rpx; }
+.detail__blogger-body { flex: 1; min-width: 0; }
+.detail__blogger-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.detail__blogger-name { flex: 1; min-width: 0; color: #17201b; font-size: 28rpx; line-height: 40rpx; font-weight: 700; }
+.detail__blogger-followers { flex: 0 0 auto; color: #c22d3d; font-size: 22rpx; line-height: 30rpx; }
+.detail__blogger-regions { display: block; margin-top: 6rpx; color: #69716d; font-size: 22rpx; line-height: 30rpx; }
+.detail__blogger-video { display: block; margin-top: 6rpx; color: #4f5753; font-size: 24rpx; line-height: 34rpx; }

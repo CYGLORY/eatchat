@@ -1,0 +1,15 @@
+.bloggers { min-height: 100vh; }
+.bloggers__header { padding: 28rpx 24rpx 18rpx; }
+.bloggers__title { display: block; font-size: 40rpx; line-height: 52rpx; font-weight: 800; }
+.bloggers__subtitle { display: block; margin-top: 6rpx; color: #69716d; font-size: 24rpx; }
+.bloggers__tools { display: flex; flex-direction: column; gap: 16rpx; padding: 0 24rpx 20rpx; }
+/* 「全部博主 / 我关注的」分段筛选 */
+.bloggers__follow-filter { display: flex; gap: 16rpx; }
+.bloggers__follow-tab { padding: 12rpx 32rpx; border-radius: 999rpx; color: #52605a; background: rgba(255,255,255,.86); font-size: 26rpx; line-height: 36rpx; }
+.bloggers__follow-tab--active { color: #fff; background: #c22d3d; font-weight: 700; }
+.bloggers__search { display: flex; align-items: center; gap: 12rpx; height: 72rpx; padding: 0 22rpx; border-radius: 36rpx; background: #fff; }
+.bloggers__search input { min-width: 0; flex: 1; font-size: 26rpx; }
+.bloggers__search-icon { color: #69716d; font-size: 30rpx; }
+.bloggers__regions, .bloggers__region-row { display: none; }
+/* 列表容器：卡片之间的间隔与左右留白（曾因删除城市选择器样式时被误删） */
+.bloggers__list { display: flex; flex-direction: column; gap: 18rpx; padding: 0 20rpx 36rpx; }

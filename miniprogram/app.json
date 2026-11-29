@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/bloggers/index",
+    "pages/profile/index",
+    "pages/store-detail/index",
+    "pages/blogger-detail/index",
+    "pages/my-feedback/index",
+    "pages/legal/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "吃点啥",
+    "navigationBarBackgroundColor": "#fff8bd",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f8f2"
+  },
+  "tabBar": {
+    "color": "#17324d",
+    "selectedColor": "#e74955",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/bloggers/index",
+        "text": "博主",
+        "iconPath": "assets/icons/bloggers.png",
+        "selectedIconPath": "assets/icons/bloggers-active.png"
+      },
+      {
+        "pagePath": "pages/home/index",
+        "text": "主页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
+      }
+    ]
+  },
+  "requiredPrivateInfos": ["getFuzzyLocation"],
+  "permission": {
+    "scope.userFuzzyLocation": {
+      "desc": "用于根据大致位置展示附近门店"
+    }
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "../sitemap.json",
+  "usingComponents": {
+    "privacy-authorize": "components/privacy-authorize/index"
+  }
+}

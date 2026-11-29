@@ -1,0 +1,61 @@
+<view class="profile safe-bottom">
+  <view-state wx:if="{{status !== 'ready'}}" status="{{status}}" message="{{message}}" action-label="{{status === 'error' ? '重试' : ''}}" bind:action="loadProfile" />
+  <block wx:if="{{status === 'ready'}}">
+    <view class="profile__hero">
+      <image class="profile__avatar" src="{{profile.avatarPath}}" mode="aspectFill" />
+      <view class="profile__identity"><text class="profile__name">{{profile.nickname}}</text><text class="profile__status">{{identityLabel}}</text><text wx:if="{{displayIdLabel}}" class="profile__display-id">{{displayIdLabel}}</text></view>
+      <button wx:if="{{authenticated && !editing}}" class="profile__edit-btn" bindtap="handleStartEdit">修改资料</button>
+    </view>
+    <view class="profile__section">
+      <text class="profile__section-title">我的吃饭清单</text>
+      <button class="profile__row" bindtap="handleOpenFavorites">
+        <view class="profile__row-main"><text class="profile__row-icon">♡</text><view><text class="profile__row-title">想去清单</text><text class="profile__row-caption">收藏过的门店都在这里</text></view></view>
+        <view class="profile__row-end"><text class="profile__count">{{favoriteCount}}</text><text class="profile__arrow">›</text></view>
+      </button>
+      <button class="profile__row" bindtap="handleOpenFollowing">
+        <view class="profile__row-main"><text class="profile__row-icon">★</text><view><text class="profile__row-title">我关注的博主</text><text class="profile__row-caption">关注的 UP 主探店都在这里</text></view></view>
+        <view class="profile__row-end"><text class="profile__count">{{followingCount}}</text><text class="profile__arrow">›</text></view>
+      </button>
+    </view>
+
+    <!-- 资料编辑改为底部弹窗组件；剩余次数只在弹窗内显示，主页面不展示 -->
+    <profile-editor
+      visible="{{showProfileEditor}}"
+      nickname="{{editingNickname}}"
+      avatar-path="{{editingAvatarPath || profile.avatarPath}}"
+      remaining-edits="{{remainingEdits}}"
+      monthly-limit="{{profile.monthlyEditLimit || 3}}"
+      can-edit="{{canEdit}}"
+      bind:cancel="handleCancelEdit"
+      bind:save="handleSaveProfile"
+      bind:choose-avatar="handleChooseAvatar"
+      bind:nickname-input="handleNicknameInput"
+    />
+
+    <view class="profile__section">
+      <text class="profile__section-title">服务与隐私</text>
+      <button class="profile__row" bindtap="handleOpenServiceTerms">
+        <view class="profile__row-main"><text class="profile__row-icon">§</text><view><text class="profile__row-title">服务协议</text><text class="profile__row-caption">服务使用条款</text></view></view>
+        <text class="profile__arrow">›</text>
+      </button>
+      <button class="profile__row" bindtap="handleOpenPrivacyPolicy">
+        <view class="profile__row-main"><text class="profile__row-icon">⛨</text><view><text class="profile__row-title">隐私政策</text><text class="profile__row-caption">我们如何收集与使用你的信息</text></view></view>
+        <text class="profile__arrow">›</text>
+      </button>
+    </view>
+
+    <view class="profile__section">
+      <text class="profile__section-title">帮助与互动</text>
+      <button class="profile__row" bindtap="handleOpenMyFeedback">
+        <view class="profile__row-main"><text class="profile__row-icon">☑</text><view><text class="profile__row-title">我的反馈</text><text class="profile__row-caption">查看门店反馈的处理进度</text></view></view>
+        <view class="profile__row-end"><text wx:if="{{feedbackBadge > 0}}" class="profile__badge">{{feedbackBadge}}</text><text class="profile__arrow">›</text></view>
+      </button>
+      <button class="profile__row" open-type="share">
+        <view class="profile__row-main"><text class="profile__row-icon">↗</text><view><text class="profile__row-title">分享给朋友</text><text class="profile__row-caption">推荐给身边的人</text></view></view>
+        <text class="profile__arrow">›</text>
+      </button>
+    </view>
+
+    <text class="profile__version">版本 v{{appVersion}}</text>
+  </block>
+</view>

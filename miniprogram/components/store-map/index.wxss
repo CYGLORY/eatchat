@@ -1,0 +1,17 @@
+.store-map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+.store-map__canvas { width: 100%; height: 100%; }
+.store-map__marker { display: flex; flex-direction: column; align-items: center; width: 240rpx; }
+.store-map__marker-name { box-sizing: border-box; max-width: 240rpx; height: 54rpx; padding: 0 18rpx; overflow: hidden; border: 2rpx solid #17324d; border-radius: 10rpx; color: #17324d; background: #f4f8c3; font-size: 24rpx; font-weight: 700; line-height: 50rpx; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.store-map__marker-avatars { display: flex; align-items: center; justify-content: center; height: 66rpx; margin-top: 8rpx; }
+.store-map__marker-avatar, .store-map__marker-overflow { box-sizing: border-box; width: 62rpx; height: 62rpx; margin-left: -14rpx; border: 4rpx solid #fff; border-radius: 50%; background: #fff8bd; }
+.store-map__marker-avatar--first { margin-left: 0; }
+.store-map__marker-overflow { color: #17324d; font-size: 22rpx; font-weight: 700; line-height: 54rpx; text-align: center; }
+.store-map__locate { position: absolute; right: 24rpx; top: 24rpx; width: 72rpx; height: 72rpx; padding: 0; border: 0; border-radius: 50%; line-height: 72rpx; color: #17324d; background: #fff; font-size: 36rpx; box-shadow: 0 6rpx 18rpx rgba(23,50,77,.18); }
+.store-map__locate::after { border: 0; }
+.store-map__summary { position: fixed; left: 24rpx; right: 24rpx; bottom: calc(24rpx + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; gap: 18rpx; min-height: 120rpx; padding: 16rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 8rpx 28rpx rgba(23,50,77,.18); }
+.store-map__image { width: 112rpx; height: 88rpx; border-radius: 8rpx; }
+.store-map__copy { min-width: 0; flex: 1; }
+.store-map__name, .store-map__address { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.store-map__name { font-size: 28rpx; font-weight: 700; }
+.store-map__address { margin-top: 8rpx; color: #69716d; font-size: 22rpx; }
+.store-map__arrow { color: #e74955; font-size: 48rpx; }

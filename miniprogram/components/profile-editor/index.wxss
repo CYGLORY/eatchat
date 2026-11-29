@@ -1,0 +1,39 @@
+.profile-editor { position: fixed; inset: 0; z-index: 900; }
+.profile-editor__mask { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); }
+.profile-editor__panel {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  box-sizing: border-box;
+  padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  border-radius: 24rpx 24rpx 0 0;
+  background: #fff;
+}
+.profile-editor__header { display: flex; align-items: center; justify-content: space-between; }
+.profile-editor__title { color: #1f1f1f; font-size: 34rpx; font-weight: 600; }
+.profile-editor__close { padding: 0 12rpx; color: #9aa09c; font-size: 34rpx; line-height: 1; }
+/* 额度只在弹窗内展示；用尽时用醒目色提示 */
+.profile-editor__quota { display: block; margin-top: 14rpx; color: #8a8f8b; font-size: 22rpx; }
+.profile-editor__quota--exhausted { color: #e74955; }
+.profile-editor__body { display: flex; flex-direction: column; align-items: center; margin-top: 28rpx; }
+.profile-editor__avatar-wrap { display: flex; flex-direction: column; align-items: center; }
+.profile-editor__avatar { width: 152rpx; height: 152rpx; border-radius: 50%; background: #f2f4f2; }
+.profile-editor__avatar-btn {
+  margin-top: 16rpx; padding: 0 26rpx; border: 2rpx solid #d8ded9; border-radius: 999rpx;
+  color: #315d52; background: #fff; font-size: 24rpx; line-height: 56rpx;
+}
+.profile-editor__avatar-btn::after { border: 0; }
+.profile-editor__nickname {
+  box-sizing: border-box; width: 100%; height: 88rpx; margin-top: 28rpx; padding: 0 24rpx;
+  border: 2rpx solid #e3e6e3; border-radius: 16rpx; background: #fafbfa; font-size: 28rpx;
+}
+.profile-editor__actions { display: flex; gap: 20rpx; margin-top: 36rpx; }
+.profile-editor__cancel {
+  flex: 0 0 auto; height: 88rpx; padding: 0 44rpx; border: 2rpx solid #d8ded9; border-radius: 16rpx;
+  color: #69716d; background: #fff; font-size: 28rpx; line-height: 84rpx;
+}
+.profile-editor__cancel::after { border: 0; }
+.profile-editor__save {
+  flex: 1; height: 88rpx; border: 0; border-radius: 16rpx; line-height: 88rpx;
+  color: #fff; background: linear-gradient(135deg, #07C160, #06AD56); font-size: 28rpx; font-weight: 700;
+}
+.profile-editor__save::after { border: 0; }
+.profile-editor__save[disabled] { opacity: .5; }

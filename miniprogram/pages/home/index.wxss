@@ -1,0 +1,26 @@
+.home { min-height: 100vh; }
+/* 地图视图：用 flex 让地图精确填满导航栏以下空间，消除底部缝隙 */
+.home--map { display: flex; flex-direction: column; height: 100vh; }
+.home--map .home__brand,
+.home--map .home__nav { flex: 0 0 auto; }
+.home__map { flex: 1; min-height: 0; position: relative; display: block; }
+.home__brand { display: flex; align-items: center; gap: 14rpx; padding: 20rpx 24rpx 12rpx; }
+.home__mark { width: 58rpx; height: 58rpx; border-radius: 50%; line-height: 58rpx; text-align: center; color: #ffcf33; background: #17324d; font-size: 28rpx; font-weight: 800; }
+.home__title { font-size: 34rpx; font-weight: 800; }
+.home__nav { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 16rpx; border-bottom: 2rpx solid rgba(23,50,77,.08); }
+.home__nav-item { height: 72rpx; padding: 0; border: 0; border-radius: 0; line-height: 72rpx; color: #69716d; background: transparent; font-size: 28rpx; }
+.home__nav-item::after { border: 0; }
+.home__nav-item--active { color: #17201b; border-bottom: 6rpx solid #e74955; font-weight: 800; }
+.home__tools { display: flex; flex-direction: column; gap: 16rpx; padding: 20rpx 24rpx; }
+.home__search { display: flex; align-items: center; gap: 12rpx; height: 72rpx; padding: 0 22rpx; border-radius: 36rpx; background: rgba(255,255,255,.9); }
+.home__search input { min-width: 0; flex: 1; font-size: 26rpx; }
+.home__search-icon { color: #69716d; font-size: 30rpx; }
+.home__notice { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; margin: 16rpx 24rpx; padding: 16rpx 20rpx; border-radius: 8rpx; color: #315d52; background: #fff; font-size: 22rpx; }
+.home__notice button { flex: 0 0 auto; padding: 0; border: 0; color: #e74955; background: transparent; font-size: 22rpx; }
+.home__notice button::after { border: 0; }
+.home__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16rpx; padding: 0 20rpx 32rpx; }
+/* 列表底部状态：加载中 / 可上滑加载更多 / 已到底 */
+.home__list-footer { padding: 8rpx 24rpx 40rpx; color: #a0a8a3; font-size: 22rpx; text-align: center; }
+.home__fav-filter { display: flex; gap: 16rpx; }
+.home__fav-tab { padding: 10rpx 30rpx; border-radius: 999rpx; color: #69716d; background: rgba(255,255,255,.86); font-size: 26rpx; }
+.home__fav-tab--active { color: #fff; background: #e74955; font-weight: 700; }

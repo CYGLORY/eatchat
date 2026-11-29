@@ -1,0 +1,35 @@
+<view class="home {{activeView === 'map' ? 'home--map' : 'safe-bottom'}}">
+  <privacy-authorize />
+  <view class="home__brand"><text class="home__mark">吃</text><text class="home__title">吃点啥</text></view>
+  <view class="home__nav">
+    <button wx:for="{{viewOptions}}" wx:key="value" class="home__nav-item {{activeView === item.value ? 'home__nav-item--active' : ''}}" data-view="{{item.value}}" bindtap="handleViewChange">{{item.label}}</button>
+  </view>
+
+  <view wx:if="{{activeView !== 'map'}}" class="home__tools">
+    <view class="home__search"><text class="home__search-icon">⌕</text><input value="{{search}}" placeholder="搜索门店、城市或味道" bindinput="handleSearch" /></view>
+    <filter-bar options="{{sortOptions}}" value="{{sort}}" bind:change="handleSortChange" />
+    <view wx:if="{{activeView === 'favorites'}}" class="home__fav-filter">
+      <view class="home__fav-tab {{favoriteFilter === 'want' ? 'home__fav-tab--active' : ''}}" data-filter="want" bindtap="handleFavoriteFilter">想去</view>
+      <view class="home__fav-tab {{favoriteFilter === 'visited' ? 'home__fav-tab--active' : ''}}" data-filter="visited" bindtap="handleFavoriteFilter">已去</view>
+    </view>
+  </view>
+
+  <view wx:if="{{locationDenied}}" class="home__notice">
+    <text>未获得定位，当前展示广州门店</text>
+    <button bindtap="handleUseDefaultCity">使用广州</button>
+  </view>
+
+  <store-map wx:if="{{activeView === 'map' && status !== 'error'}}" class="home__map" items="{{mapItems}}" clusters="{{mapClusters}}" initial-scale="{{mapScale}}" latitude="{{center.latitude}}" longitude="{{center.longitude}}" focus-token="{{mapFocusToken}}" focus-latitude="{{mapFocusCenter.latitude}}" focus-longitude="{{mapFocusCenter.longitude}}" selected-store-id="{{selectedStoreId}}" bind:locate="handleLocate" bind:select-store="handleMapSelect" bind:open-store="handleStoreSelect" bind:scale-change="handleMapScaleChange" />
+
+  <view-state wx:if="{{status !== 'ready'}}" status="{{status}}" message="{{message}}" action-label="{{actionLabel}}" bind:action="handleStateAction" />
+
+  <view wx:if="{{status === 'ready' && activeView !== 'map'}}" class="home__grid">
+    <store-card wx:for="{{items}}" wx:key="id" store="{{item.store}}" price-label="{{item.priceLabel}}" blogger-name="{{item.bloggerName}}" blogger-id="{{item.bloggerId}}" blogger-avatar-path="{{item.bloggerAvatarPath}}" cover-path="{{item.coverPath}}" favorite="{{item.favorite}}" status="{{item.status}}" status-toggle="{{activeView === 'favorites'}}" distance-label="{{item.distanceLabel}}" bind:select="handleStoreSelect" bind:favorite="handleFavorite" bind:toggle-status="handleToggleFavoriteStatus" bind:blogger-tap="handleBloggerTap" />
+  </view>
+
+  <view wx:if="{{status === 'ready' && activeView !== 'map' && items.length}}" class="home__list-footer">
+    <text wx:if="{{loadingMore}}">正在加载下一页…</text>
+    <text wx:elif="{{hasMoreCards}}">上滑加载更多</text>
+    <text wx:else>已经到底了</text>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+.profile { min-height: 100vh; }
+.profile__version { display: block; padding: 36rpx 0 20rpx; color: #a0a8a3; font-size: 20rpx; text-align: center; }
+.profile__hero { display: flex; align-items: center; gap: 24rpx; padding: 40rpx 28rpx 34rpx; }
+.profile__avatar { width: 144rpx; height: 144rpx; border-radius: 50%; background: #fff; }
+.profile__identity { min-width: 0; }
+.profile__name { display: block; font-size: 40rpx; line-height: 52rpx; font-weight: 800; }
+.profile__status { display: inline-block; margin-top: 10rpx; padding: 6rpx 14rpx; border-radius: 20rpx; color: #315d52; background: #e3fbef; font-size: 21rpx; }
+/* 注册用户编号（CS01…）：与登录态同行，弱化展示 */
+.profile__display-id { display: inline-block; margin: 10rpx 0 0 12rpx; padding: 6rpx 14rpx; border-radius: 20rpx; color: #17324d; background: #fff8bd; font-size: 21rpx; }
+/* 「修改资料」入口：让改名/换头像不再只在首次登录时可用 */
+.profile__edit-btn { flex: 0 0 auto; margin: 0 0 0 auto; padding: 0 22rpx; border: 2rpx solid #17324d; border-radius: 999rpx; color: #17324d; background: #fff; font-size: 22rpx; line-height: 56rpx; }
+.profile__edit-btn::after { border: 0; }
+.profile__section { padding: 30rpx 24rpx 0; }
+.profile__section-title { display: block; margin-bottom: 16rpx; font-size: 27rpx; font-weight: 800; }
+.profile__row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 124rpx; padding: 18rpx 22rpx; border: 0; border-radius: 8rpx; color: #17201b; background: #fff; text-align: left; }
+.profile__row::after { border: 0; }
+.profile__row-main, .profile__row-end { display: flex; align-items: center; gap: 18rpx; }
+.profile__row-main { min-width: 0; }
+.profile__row-icon { flex: 0 0 auto; color: #e74955; font-size: 44rpx; }
+.profile__row-title, .profile__row-caption { display: block; }
+.profile__row-title { font-size: 28rpx; font-weight: 700; }
+.profile__row-caption { margin-top: 4rpx; color: #69716d; font-size: 22rpx; line-height: 30rpx; }
+.profile__row-end { flex: 0 0 auto; }
+.profile__count { min-width: 36rpx; color: #e74955; font-size: 26rpx; text-align: right; font-weight: 800; }
+.profile__badge { min-width: 32rpx; height: 32rpx; padding: 0 10rpx; box-sizing: border-box; border-radius: 16rpx; background: #e74955; color: #fff; font-size: 22rpx; line-height: 32rpx; text-align: center; font-weight: 700; }
+.profile__arrow { color: #69716d; font-size: 44rpx; }

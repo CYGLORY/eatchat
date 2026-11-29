@@ -1,0 +1,12 @@
+<view class="blogger-card" bindtap="handleSelect">
+  <image wx:if="{{!avatarBroken}}" class="blogger-card__avatar" src="{{blogger.avatarPath}}" mode="aspectFill" lazy-load binderror="handleAvatarError" />
+  <view wx:else class="blogger-card__avatar blogger-card__avatar-placeholder"></view>
+  <view class="blogger-card__content">
+    <view class="blogger-card__heading">
+      <text class="blogger-card__name">{{blogger.name}}</text>
+      <text class="blogger-card__time">{{updateLabel}}</text>
+    </view>
+    <text class="blogger-card__bio">{{bioLabel}}</text>
+    <text class="blogger-card__meta">{{followerLabel}}</text>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+<view wx:if="{{visible}}" class="profile-editor">
+  <view class="profile-editor__mask" bindtap="handleClose" />
+  <view class="profile-editor__panel" catchtap="handleSheetTap">
+    <view class="profile-editor__header">
+      <text class="profile-editor__title">修改资料</text>
+      <text class="profile-editor__close" bindtap="handleClose">✕</text>
+    </view>
+
+    <!-- 额度只在弹窗内展示，主页面不显示剩余次数 -->
+    <text wx:if="{{canEdit}}" class="profile-editor__quota">本月还可修改 {{remainingEdits}} 次（每月最多 {{monthlyLimit}} 次）</text>
+    <text wx:else class="profile-editor__quota profile-editor__quota--exhausted">本月修改次数已用完（每月最多 {{monthlyLimit}} 次）</text>
+
+    <view class="profile-editor__body">
+      <view class="profile-editor__avatar-wrap">
+        <image class="profile-editor__avatar" src="{{avatarPath}}" mode="aspectFill" />
+        <button class="profile-editor__avatar-btn" open-type="chooseAvatar" bindchooseavatar="handleChooseAvatar">更换头像</button>
+      </view>
+      <input class="profile-editor__nickname" type="nickname" placeholder="请输入昵称" value="{{nickname}}" bindinput="handleNicknameInput" />
+    </view>
+
+    <view class="profile-editor__actions">
+      <button class="profile-editor__cancel" bindtap="handleClose">取消</button>
+      <button class="profile-editor__save" disabled="{{!canEdit}}" bindtap="handleSave">保存</button>
+    </view>
+  </view>
+</view>

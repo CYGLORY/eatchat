@@ -1,0 +1,1062 @@
+openapi: 3.0.3
+info:
+  title: 吃点啥 Web 管理后台 API（admin-catalog 云函数契约）
+  version: 1.0.0
+  description: |
+    前端通过 @cloudbase/js-sdk 调用：
+      app.callFunction({ name: 'admin-catalog', data: AdminRequest })
+    data 即本契约中的 AdminRequest（按 action 字段判别）。所有 action 共用同一响应信封
+    AdminResponse；业务是否成功以 envelope.ok 为准，失败时 error.code 取 ErrorCode 枚举。
+
+    契约要点（服务端硬性行为，前端必须遵守）：
+    1. 请求为精确键校验（exactKeys）：出现未声明的字段直接返回 INVALID_ARGUMENT，
+       不允许"多传无害"。CloudBase 可能注入的传输字段 tcbContext/userInfo 由服务端忽略。
+    2. 所有写操作（save*/set*Status/createAdmin）统一携带
+       { action, operationId, confirmedProduction, expectedRevision, ...payload }；
+       正式环境（environmentKind=production）必须 confirmedProduction=true，
+       否则返回 FORBIDDEN（"正式环境写入需要明确确认"）。
+    3. operationId 幂等：同一管理员对同一 operationId 的重复请求返回首次结果；
+       输入变化（inputHash 不同）则返回 CONFLICT（"操作标识已被其他请求使用"）。
+    4. expectedRevision 乐观锁：与当前 revision 不一致返回 CONFLICT（"目录版本已经变化"）。
+    5. 鉴权：云函数从平台注入的可信身份解析管理员（小程序 OPENID 或 Web 账号 uid），
+       未命中 admins 集合（或 status!=enabled）返回 FORBIDDEN。
+    6. 图标/文案无关项：本契约仅定义数据与错误语义。
+  x-call-function-auth: |
+    调用链身份由 CloudBase 网关注入，前端无需（也不应）自行传 openid/token；
+    SPA 先以账号密码登录（auth.signInWithPassword），再 callFunction。
+paths:
+  /admin-catalog:
+    post:
+      summary: 调用 admin-catalog 事件云函数（RPC action 分发）
+      operationId: callAdminCatalog
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminRequest'
+      responses:
+        '200':
+          description: 函数总是返回 200；业务成功/失败以 AdminResponse.ok 区分
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminResponse'
+        '401':
+          description: 未通过网关鉴权（会话无效/过期），前端应引导重新登录
+        '403':
+          description: 函数安全规则拒绝（未授权调用者），检查函数安全规则配置
+components:
+  schemas:
+    # ---------- 通用 ----------
+    ErrorCode:
+      type: string
+      enum:
+        - INVALID_ARGUMENT
+        - UNAUTHENTICATED
+        - FORBIDDEN
+        - NOT_FOUND
+        - CONFLICT
+        - UNAVAILABLE
+        - INTERNAL
+    ErrorBody:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          $ref: '#/components/schemas/ErrorCode'
+        message:
+          type: string
+    AdminResponse:
+      type: object
+      required: [ok, data, error, requestId]
+      properties:
+        ok:
+          type: boolean
+        data:
+          oneOf:
+            - $ref: '#/components/schemas/AdminCapabilities'
+            - $ref: '#/components/schemas/AdminDashboard'
+            - $ref: '#/components/schemas/AdminStorePage'
+            - $ref: '#/components/schemas/AdminBloggerPage'
+            - $ref: '#/components/schemas/AdminVisitVideoPage'
+            - $ref: '#/components/schemas/Store'
+            - $ref: '#/components/schemas/Blogger'
+            - $ref: '#/components/schemas/VisitVideo'
+            - $ref: '#/components/schemas/AdminAuditPage'
+            - $ref: '#/components/schemas/GeocodeCandidates'
+            - $ref: '#/components/schemas/CloudImageIds'
+            - $ref: '#/components/schemas/CreateAdminResult'
+            - $ref: '#/components/schemas/ResolveImportResult'
+            - $ref: '#/components/schemas/AdminListPage'
+            - $ref: '#/components/schemas/AdminStateSummary'
+        error:
+          oneOf:
+            - $ref: '#/components/schemas/ErrorBody'
+            - type: 'null'
+        requestId:
+          type: string
+    CatalogStatus:
+      type: string
+      enum: [draft, published, offline]
+    AdminRole:
+      type: string
+      enum: [super_admin, catalog_admin]
+    AdminStatus:
+      type: string
+      enum: [enabled, disabled]
+    EnvironmentKind:
+      type: string
+      enum: [test, production]
+
+    # ---------- 请求判别与写基座 ----------
+    AdminRequest:
+      oneOf:
+        - $ref: '#/components/schemas/GetCapabilitiesRequest'
+        - $ref: '#/components/schemas/GetDashboardRequest'
+        - $ref: '#/components/schemas/ListStoresRequest'
+        - $ref: '#/components/schemas/ListBloggersRequest'
+        - $ref: '#/components/schemas/ListVisitVideosRequest'
+        - $ref: '#/components/schemas/GetStoreRequest'
+        - $ref: '#/components/schemas/GetBloggerRequest'
+        - $ref: '#/components/schemas/GetVisitVideoRequest'
+        - $ref: '#/components/schemas/SaveStoreRequest'
+        - $ref: '#/components/schemas/SaveBloggerRequest'
+        - $ref: '#/components/schemas/SaveVisitVideoRequest'
+        - $ref: '#/components/schemas/SetStoreStatusRequest'
+        - $ref: '#/components/schemas/SetBloggerStatusRequest'
+        - $ref: '#/components/schemas/SetVisitVideoStatusRequest'
+        - $ref: '#/components/schemas/DeleteStoreRequest'
+        - $ref: '#/components/schemas/DeleteBloggerRequest'
+        - $ref: '#/components/schemas/DeleteVisitVideoRequest'
+        - $ref: '#/components/schemas/ListAuditLogsRequest'
+        - $ref: '#/components/schemas/GeocodeAddressRequest'
+        - $ref: '#/components/schemas/ListCloudImagesRequest'
+        - $ref: '#/components/schemas/CreateAdminRequest'
+        - $ref: '#/components/schemas/ResolveImportRequest'
+        - $ref: '#/components/schemas/ListAdminsRequest'
+        - $ref: '#/components/schemas/UpdateAdminRequest'
+        - $ref: '#/components/schemas/ResetAdminPasswordRequest'
+      discriminator:
+        propertyName: action
+        mapping:
+          getCapabilities: '#/components/schemas/GetCapabilitiesRequest'
+          getDashboard: '#/components/schemas/GetDashboardRequest'
+          listStores: '#/components/schemas/ListStoresRequest'
+          listBloggers: '#/components/schemas/ListBloggersRequest'
+          listVisitVideos: '#/components/schemas/ListVisitVideosRequest'
+          getStore: '#/components/schemas/GetStoreRequest'
+          getBlogger: '#/components/schemas/GetBloggerRequest'
+          getVisitVideo: '#/components/schemas/GetVisitVideoRequest'
+          saveStore: '#/components/schemas/SaveStoreRequest'
+          saveBlogger: '#/components/schemas/SaveBloggerRequest'
+          saveVisitVideo: '#/components/schemas/SaveVisitVideoRequest'
+          setStoreStatus: '#/components/schemas/SetStoreStatusRequest'
+          setBloggerStatus: '#/components/schemas/SetBloggerStatusRequest'
+          setVisitVideoStatus: '#/components/schemas/SetVisitVideoStatusRequest'
+          deleteStore: '#/components/schemas/DeleteStoreRequest'
+          deleteBlogger: '#/components/schemas/DeleteBloggerRequest'
+          deleteVisitVideo: '#/components/schemas/DeleteVisitVideoRequest'
+          listAuditLogs: '#/components/schemas/ListAuditLogsRequest'
+          geocodeAddress: '#/components/schemas/GeocodeAddressRequest'
+          listCloudImages: '#/components/schemas/ListCloudImagesRequest'
+          createAdmin: '#/components/schemas/CreateAdminRequest'
+          resolveImport: '#/components/schemas/ResolveImportRequest'
+          listAdmins: '#/components/schemas/ListAdminsRequest'
+          updateAdmin: '#/components/schemas/UpdateAdminRequest'
+          resetAdminPassword: '#/components/schemas/ResetAdminPasswordRequest'
+    BaseWriteRequest:
+      type: object
+      required: [action, operationId, confirmedProduction, expectedRevision]
+      properties:
+        action:
+          type: string
+        operationId:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: 幂等键；同一管理员同 operationId 重复请求返回首次结果
+        confirmedProduction:
+          type: boolean
+          description: 正式环境写入必须为 true，否则 FORBIDDEN
+        expectedRevision:
+          type: integer
+          minimum: 0
+          description: 乐观锁；新建传 0，更新传当前 revision
+    AdminCatalogQuery:
+      type: object
+      properties:
+        page:
+          type: integer
+          minimum: 1
+          default: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+        status:
+          $ref: '#/components/schemas/CatalogStatus'
+    AdminAuditQuery:
+      type: object
+      properties:
+        page:
+          type: integer
+          minimum: 1
+          default: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+        targetType:
+          type: string
+          enum: [store, blogger, visit_video, admin]
+          description: 'admin 为 createAdmin 新增审计类型（需扩展审计模型）'
+        targetId:
+          type: string
+
+    # ---------- 只读 action ----------
+    GetCapabilitiesRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [getCapabilities]
+    GetDashboardRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [getDashboard]
+    ListStoresRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [listStores]
+        query:
+          $ref: '#/components/schemas/AdminCatalogQuery'
+    ListBloggersRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [listBloggers]
+        query:
+          $ref: '#/components/schemas/AdminCatalogQuery'
+    ListVisitVideosRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [listVisitVideos]
+        query:
+          $ref: '#/components/schemas/AdminCatalogQuery'
+    GetStoreRequest:
+      type: object
+      required: [action, id]
+      properties:
+        action:
+          type: string
+          enum: [getStore]
+        id:
+          type: string
+    GetBloggerRequest:
+      type: object
+      required: [action, id]
+      properties:
+        action:
+          type: string
+          enum: [getBlogger]
+        id:
+          type: string
+    GetVisitVideoRequest:
+      type: object
+      required: [action, id]
+      properties:
+        action:
+          type: string
+          enum: [getVisitVideo]
+        id:
+          type: string
+    ListAuditLogsRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [listAuditLogs]
+        query:
+          $ref: '#/components/schemas/AdminAuditQuery'
+    GeocodeAddressRequest:
+      type: object
+      required: [action, keyword, city]
+      properties:
+        action:
+          type: string
+          enum: [geocodeAddress]
+        keyword:
+          type: string
+          minLength: 1
+          maxLength: 120
+        city:
+          type: string
+          minLength: 1
+          maxLength: 60
+    ListCloudImagesRequest:
+      type: object
+      required: [action, directory]
+      properties:
+        action:
+          type: string
+          enum: [listCloudImages]
+        directory:
+          type: string
+          enum: [stores, bloggers, videos]
+
+    # ---------- 写 action ----------
+    SaveStoreRequest:
+      allOf:
+        - $ref: '#/components/schemas/BaseWriteRequest'
+        - type: object
+          required: [action, store]
+          properties:
+            action:
+              type: string
+              enum: [saveStore]
+            store:
+              $ref: '#/components/schemas/StoreDraft'
+    SaveBloggerRequest:
+      allOf:
+        - $ref: '#/components/schemas/BaseWriteRequest'
+        - type: object
+          required: [action, blogger]
+          properties:
+            action:
+              type: string
+              enum: [saveBlogger]
+            blogger:
+              $ref: '#/components/schemas/BloggerDraft'
+    SaveVisitVideoRequest:
+      allOf:
+        - $ref: '#/components/schemas/BaseWriteRequest'
+        - type: object
+          required: [action, video]
+          properties:
+            action:
+              type: string
+              enum: [saveVisitVideo]
+            video:
+              $ref: '#/components/schemas/VisitVideoDraft'
+    StatusRequestBase:
+      allOf:
+        - $ref: '#/components/schemas/BaseWriteRequest'
+        - type: object
+          required: [id, status]
+          properties:
+            id:
+              type: string
+            status:
+              type: string
+              enum: [published, offline]
+    SetStoreStatusRequest:
+      allOf:
+        - $ref: '#/components/schemas/StatusRequestBase'
+        - type: object
+          required: [action]
+          properties:
+            action:
+              type: string
+              enum: [setStoreStatus]
+    SetBloggerStatusRequest:
+      allOf:
+        - $ref: '#/components/schemas/StatusRequestBase'
+        - type: object
+          required: [action]
+          properties:
+            action:
+              type: string
+              enum: [setBloggerStatus]
+    SetVisitVideoStatusRequest:
+      allOf:
+        - $ref: '#/components/schemas/StatusRequestBase'
+        - type: object
+          required: [action]
+          properties:
+            action:
+              type: string
+              enum: [setVisitVideoStatus]
+    DeleteRequestBase:
+      allOf:
+        - $ref: '#/components/schemas/BaseWriteRequest'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: string
+              description: 待删除实体 ID；expectedRevision 传当前 revision
+    DeleteStoreRequest:
+      allOf:
+        - $ref: '#/components/schemas/DeleteRequestBase'
+        - type: object
+          required: [action]
+          properties:
+            action:
+              type: string
+              enum: [deleteStore]
+    DeleteBloggerRequest:
+      allOf:
+        - $ref: '#/components/schemas/DeleteRequestBase'
+        - type: object
+          required: [action]
+          properties:
+            action:
+              type: string
+              enum: [deleteBlogger]
+    DeleteVisitVideoRequest:
+      allOf:
+        - $ref: '#/components/schemas/DeleteRequestBase'
+        - type: object
+          required: [action]
+          properties:
+            action:
+              type: string
+              enum: [deleteVisitVideo]
+
+    # ---------- 新增 action：createAdmin（仅 super_admin） ----------
+    AdminIdentity:
+      oneOf:
+        - type: object
+          required: [kind, uid]
+          properties:
+            kind:
+              type: string
+              enum: [web]
+            uid:
+              type: string
+              minLength: 1
+              maxLength: 100
+              description: CloudBase Auth 用户 uid（usernamePassword 登录后获取）
+        - type: object
+          required: [kind, openId]
+          properties:
+            kind:
+              type: string
+              enum: [wx]
+            openId:
+              type: string
+              minLength: 1
+              maxLength: 128
+              description: 微信小程序 openid（仅用于兼容既有小程序管理员建档）
+    CreateAdminRequest:
+      type: object
+      required:
+        - action
+        - identity
+        - role
+        - status
+        - operationId
+        - confirmedProduction
+      properties:
+        action:
+          type: string
+          enum: [createAdmin]
+        identity:
+          $ref: '#/components/schemas/AdminIdentity'
+          description: 服务端计算身份键：web→sha256('web:'+uid)，wx→hashOpenId(openId)
+        role:
+          $ref: '#/components/schemas/AdminRole'
+        status:
+          $ref: '#/components/schemas/AdminStatus'
+        operationId:
+          type: string
+          minLength: 1
+          maxLength: 100
+        confirmedProduction:
+          type: boolean
+        expectedRevision:
+          type: integer
+          description: createAdmin 为新增文档，恒为 0；可省略（服务端不接受其他值）
+    CreateAdminResult:
+      type: object
+      required: [admin]
+      properties:
+        admin:
+          type: object
+          required: [id, role, status]
+          properties:
+            id:
+              type: string
+              description: 新管理员身份键（64 位 hex）
+            role:
+              $ref: '#/components/schemas/AdminRole'
+            status:
+              $ref: '#/components/schemas/AdminStatus'
+
+    # ---------- 新增 action：listAdmins / updateAdmin / resetAdminPassword ----------
+    AdminListQuery:
+      type: object
+      properties:
+        page:
+          type: integer
+          minimum: 1
+          default: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+    ListAdminsRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [listAdmins]
+        query:
+          $ref: '#/components/schemas/AdminListQuery'
+    UpdateAdminRequest:
+      allOf:
+        - $ref: '#/components/schemas/BaseWriteRequest'
+        - type: object
+          required: [action, id, role, status]
+          properties:
+            action:
+              type: string
+              enum: [updateAdmin]
+            id:
+              type: string
+              description: 目标管理员身份键（64 位 hex）
+            role:
+              $ref: '#/components/schemas/AdminRole'
+            status:
+              $ref: '#/components/schemas/AdminStatus'
+    ResetAdminPasswordRequest:
+      allOf:
+        - $ref: '#/components/schemas/BaseWriteRequest'
+        - type: object
+          required: [action, id, password]
+          properties:
+            action:
+              type: string
+              enum: [resetAdminPassword]
+            id:
+              type: string
+              description: 目标管理员身份键（64 位 hex，仅 web 身份可重置）
+            password:
+              type: string
+              minLength: 8
+              maxLength: 32
+              description: 新密码明文（8-32 位）；仅 web 身份管理员支持，wx 身份不提供
+    AdminStateSummary:
+      type: object
+      required: [id, role, status]
+      properties:
+        id:
+          type: string
+          description: 管理员身份键（64 位 hex）
+        role:
+          $ref: '#/components/schemas/AdminRole'
+        status:
+          $ref: '#/components/schemas/AdminStatus'
+    AdminListItem:
+      type: object
+      required: [id, identityKind, role, status, createdAt, updatedAt, canResetPassword, isSelf]
+      properties:
+        id:
+          type: string
+          description: 管理员身份键（64 位 hex）
+        identityKind:
+          type: ['string', 'null']
+          enum: [web, wx, null]
+          description: 身份类型；null 表示历史建档无 identity 字段，不可重置密码
+        role:
+          $ref: '#/components/schemas/AdminRole'
+        status:
+          $ref: '#/components/schemas/AdminStatus'
+        createdAt:
+          type: integer
+        updatedAt:
+          type: integer
+        canResetPassword:
+          type: boolean
+          description: 仅 web 身份管理员为 true（wx 身份不提供密码重置）
+        isSelf:
+          type: boolean
+          description: 当前调用者自身，禁止改自己/重置自己
+    AdminListPage:
+      type: object
+      required: [items, page, pageSize, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminListItem'
+        page: { type: integer }
+        pageSize: { type: integer }
+        hasMore: { type: boolean }
+
+    # ---------- 新增 action：resolveImport（只读分类） ----------
+    ResolveImportBloggerRow:
+      type: object
+      required: [rowIndex, platformAccountId, name]
+      properties:
+        rowIndex:
+          type: integer
+          minimum: 0
+          description: 原文件行序号，原样回传用于映射结果
+        platformAccountId:
+          type: string
+          pattern: '^\d+$'
+          maxLength: 32
+          description: B站 UID，数字字符串
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+    ResolveImportStoreRow:
+      type: object
+      required: [rowIndex, name, cityName]
+      properties:
+        rowIndex:
+          type: integer
+          minimum: 0
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        cityName:
+          type: string
+          minLength: 1
+          maxLength: 60
+    ResolveImportRequest:
+      type: object
+      required: [action, type, rows]
+      properties:
+        action:
+          type: string
+          enum: [resolveImport]
+        type:
+          type: string
+          enum: [blogger, store]
+          description: 决定 rows 使用哪种行结构及唯一键
+        rows:
+          type: array
+          minItems: 1
+          maxItems: 2000
+          description: 与导入限制一致（单次 ≤2000 行）；服务端用 in 查询一次完成分类
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/ResolveImportBloggerRow'
+              - $ref: '#/components/schemas/ResolveImportStoreRow'
+    ResolveImportRowResult:
+      type: object
+      required: [rowIndex, exists]
+      properties:
+        rowIndex:
+          type: integer
+        exists:
+          type: boolean
+          description: blogger：platformAccountId 精确命中；store：name+cityName 精确命中
+        id:
+          type: string
+          description: exists=true 时返回实体 id
+        revision:
+          type: integer
+          description: exists=true 时返回当前 revision，作为后续 save 的 expectedRevision
+        name:
+          type: string
+          description: exists=true 时返回库内 name
+        followerCount:
+          type: integer
+          description: 仅 blogger 返回；exists=true 时返回当前粉丝数（导入只更新原值）
+        nameMatches:
+          type: boolean
+          description: |
+            blogger：库内同 platformAccountId 但 name 不一致时为 false（导入应跳过并告警，
+            避免同 UID 重复建档）；store：name 与 cityName 均一致时为 true
+    ResolveImportResult:
+      type: object
+      required: [type, results]
+      properties:
+        type:
+          type: string
+          enum: [blogger, store]
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResolveImportRowResult'
+
+    # ---------- 实体（请求 draft 与响应实体） ----------
+    StoreDraft:
+      type: object
+      description: saveStore 载荷；id 省略=新建，提供=更新（expectedRevision 校验）
+      required:
+        - name
+        - category
+        - averagePriceCents
+        - cityName
+        - address
+        - latitude
+        - longitude
+        - dataSource
+        - imagePath
+        - bloggerIds
+        - tags
+        - isLocalSpecialty
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          maxLength: 120
+        category:
+          type: string
+          maxLength: 60
+        averagePriceCents:
+          type: integer
+          minimum: 0
+          nullable: true
+        cityName:
+          type: string
+          maxLength: 60
+        cityCode:
+          type: string
+          maxLength: 20
+        address:
+          type: string
+          maxLength: 240
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+        dataSource:
+          type: string
+          maxLength: 100
+        imagePath:
+          type: string
+          maxLength: 500
+        bloggerIds:
+          type: array
+          maxItems: 100
+          items:
+            type: string
+        tags:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            maxLength: 30
+        isLocalSpecialty:
+          type: boolean
+        businessHours:
+          type: string
+          maxLength: 120
+    Store:
+      allOf:
+        - $ref: '#/components/schemas/StoreDraft'
+        - type: object
+          required: [id, coordinateSystem, status, revision, createdAt, updatedAt]
+          properties:
+            id:
+              type: string
+            coordinateSystem:
+              type: string
+              enum: [gcj02]
+            status:
+              $ref: '#/components/schemas/CatalogStatus'
+            revision:
+              type: integer
+            createdAt:
+              type: integer
+            updatedAt:
+              type: integer
+    BloggerDraft:
+      type: object
+      description: saveBlogger 载荷；id 省略=新建，提供=更新
+      required:
+        - name
+        - bio
+        - avatarPath
+        - platform
+        - platformAccountId
+        - platformUrl
+        - followerCount
+        - followerCountUpdatedAt
+        - regions
+        - storeIds
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          maxLength: 120
+        bio:
+          type: string
+          maxLength: 500
+        avatarPath:
+          type: string
+          maxLength: 500
+        platform:
+          type: string
+          enum: [bilibili]
+        platformAccountId:
+          type: string
+          pattern: '^\d+$'
+          maxLength: 32
+        platformUrl:
+          type: string
+          maxLength: 500
+          description: 必须等于 https://space.bilibili.com/{platformAccountId}
+        followerCount:
+          type: integer
+          minimum: 0
+        followerCountUpdatedAt:
+          type: integer
+          minimum: 0
+        regions:
+          type: array
+          maxItems: 30
+          items:
+            type: string
+            maxLength: 60
+        storeIds:
+          type: array
+          maxItems: 100
+          items:
+            type: string
+    Blogger:
+      allOf:
+        - $ref: '#/components/schemas/BloggerDraft'
+        - type: object
+          required: [id, followerLabel, status, revision, createdAt, updatedAt]
+          properties:
+            id:
+              type: string
+            followerLabel:
+              type: string
+              description: 服务端生成（如 12.3万粉丝），导入/保存时无需前端提供
+            status:
+              $ref: '#/components/schemas/CatalogStatus'
+            revision:
+              type: integer
+            createdAt:
+              type: integer
+            updatedAt:
+              type: integer
+    VisitVideoDraft:
+      type: object
+      description: |
+        saveVisitVideo 载荷；bvid 为唯一键，重复保存走幂等。
+        title/viewCount/publishedAt 必须同时提供或同时省略（服务端强校验）。
+      required: [bvid, coverPath, bloggerId, storeIds]
+      properties:
+        bvid:
+          type: string
+          pattern: '^BV[0-9A-Za-z]{10}$'
+        coverPath:
+          type: string
+          maxLength: 500
+        title:
+          type: string
+          maxLength: 200
+        viewCount:
+          type: integer
+          minimum: 0
+        publishedAt:
+          type: integer
+          minimum: 0
+        bloggerId:
+          type: string
+        storeIds:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            type: string
+    VisitVideo:
+      type: object
+      required:
+        - id
+        - platform
+        - bvid
+        - sourceUrl
+        - coverPath
+        - bloggerId
+        - storeIds
+        - status
+        - revision
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+        platform:
+          type: string
+          enum: [bilibili]
+        bvid:
+          type: string
+        sourceUrl:
+          type: string
+        coverPath:
+          type: string
+        title:
+          type: string
+        viewCount:
+          type: integer
+        publishedAt:
+          type: integer
+        bloggerId:
+          type: string
+        storeIds:
+          type: array
+          items:
+            type: string
+        status:
+          $ref: '#/components/schemas/CatalogStatus'
+        revision:
+          type: integer
+        createdAt:
+          type: integer
+        updatedAt:
+          type: integer
+
+    # ---------- 响应数据 ----------
+    AdminCapabilities:
+      type: object
+      required: [environmentKind, role, canManageCatalog, canViewAudit, requiresProductionConfirmation]
+      properties:
+        environmentKind:
+          $ref: '#/components/schemas/EnvironmentKind'
+        role:
+          $ref: '#/components/schemas/AdminRole'
+        canManageCatalog:
+          type: boolean
+          enum: [true]
+        canViewAudit:
+          type: boolean
+          enum: [true]
+        requiresProductionConfirmation:
+          type: boolean
+    AdminDashboard:
+      type: object
+      required: [storeCounts, bloggerCounts]
+      properties:
+        storeCounts:
+          type: object
+          required: [draft, published, offline]
+          properties:
+            draft: { type: integer }
+            published: { type: integer }
+            offline: { type: integer }
+        bloggerCounts:
+          type: object
+          required: [draft, published, offline]
+          properties:
+            draft: { type: integer }
+            published: { type: integer }
+            offline: { type: integer }
+    AdminCatalogSummary:
+      type: object
+      required: [id, name, status, revision, updatedAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        status: { $ref: '#/components/schemas/CatalogStatus' }
+        revision: { type: integer }
+        updatedAt: { type: integer }
+    AdminStorePage:
+      type: object
+      required: [items, page, pageSize, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminCatalogSummary'
+        page: { type: integer }
+        pageSize: { type: integer }
+        hasMore: { type: boolean }
+    AdminBloggerPage:
+      type: object
+      required: [items, page, pageSize, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminCatalogSummary'
+        page: { type: integer }
+        pageSize: { type: integer }
+        hasMore: { type: boolean }
+    AdminVisitVideoSummary:
+      type: object
+      required: [id, bvid, status, revision, updatedAt]
+      properties:
+        id: { type: string }
+        bvid: { type: string }
+        status: { $ref: '#/components/schemas/CatalogStatus' }
+        revision: { type: integer }
+        updatedAt: { type: integer }
+    AdminVisitVideoPage:
+      type: object
+      required: [items, page, pageSize, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminVisitVideoSummary'
+        page: { type: integer }
+        pageSize: { type: integer }
+        hasMore: { type: boolean }
+    AdminAuditItem:
+      type: object
+      required: [id, action, targetType, targetId, environmentKind, createdAt]
+      properties:
+        id: { type: string }
+        action:
+          type: string
+          enum: [saveStore, saveBlogger, saveVisitVideo, setStoreStatus, setBloggerStatus, setVisitVideoStatus, deleteStore, deleteBlogger, deleteVisitVideo, createAdmin, updateAdmin, resetAdminPassword]
+        targetType:
+          type: string
+          enum: [store, blogger, visit_video, admin]
+        targetId: { type: string }
+        environmentKind: { $ref: '#/components/schemas/EnvironmentKind' }
+        createdAt: { type: integer }
+    AdminAuditPage:
+      type: object
+      required: [items, page, pageSize, hasMore]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminAuditItem'
+        page: { type: integer }
+        pageSize: { type: integer }
+        hasMore: { type: boolean }
+    GeocodeCandidate:
+      type: object
+      required: [name, address, latitude, longitude]
+      properties:
+        name: { type: string }
+        address: { type: string }
+        latitude: { type: number }
+        longitude: { type: number }
+    GeocodeCandidates:
+      type: array
+      maxItems: 3
+      items:
+        $ref: '#/components/schemas/GeocodeCandidate'
+    CloudImageIds:
+      type: array
+      description: 云存储 cloud:// fileID 列表（最多 200）
+      items:
+        type: string

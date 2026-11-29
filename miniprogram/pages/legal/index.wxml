@@ -1,0 +1,30 @@
+<view class="legal">
+  <view class="legal__hero">服务协议</view>
+  <scroll-view class="legal__body" scroll-y>
+    <view class="legal__section">
+      <text class="legal__h">1. 服务说明</text>
+      <text class="legal__p">「吃点啥」是一款帮助用户发现探店美食与门店的小程序。我们通过聚合公开的美食探店内容，为你推荐附近的门店与探店视频。本服务以「参考信息」形式提供，不构成任何消费或出行建议。</text>
+    </view>
+    <view class="legal__section">
+      <text class="legal__h">2. 信息收集与使用</text>
+      <text class="legal__p">在获得你的授权后，我们仅收集模糊位置（城市级），用于按距离展示附近门店。我们不会收集精确位置历史、通讯录、相册等无关信息。你的收藏清单在登录后同步至云端，用于跨设备使用。</text>
+    </view>
+    <view class="legal__section">
+      <text class="legal__h">3. 内容来源与版权</text>
+      <text class="legal__p">门店与探店视频来自公开平台（如哔哩哔哩）及用户投稿，相关内容的版权归原作者所有。AI 生成的摘要仅作参考，不代表平台立场。如涉及侵权，请通过反馈渠道联系我们处理。</text>
+    </view>
+    <view class="legal__section">
+      <text class="legal__h">4. 用户责任</text>
+      <text class="legal__p">你应对提交的内容（评价、纠错、投稿）负责，确保真实、合法、不侵犯他人权益。平台有权对违规内容进行审核、下架或删除。</text>
+    </view>
+    <view class="legal__section">
+      <text class="legal__h">5. 免责声明</text>
+      <text class="legal__p">门店营业状态、坐标、价格等信息可能变动，请以到店实际为准。因信息偏差导致的任何损失，平台不承担责任。</text>
+    </view>
+    <view class="legal__section">
+      <text class="legal__h">6. 协议变更</text>
+      <text class="legal__p">我们可能适时更新本协议，重大变更将通过小程序内公告。你继续使用即视为同意更新后的条款。</text>
+    </view>
+    <view class="legal__tip">完整隐私政策请见「我的 - 隐私政策」。</view>
+  </scroll-view>
+</view>

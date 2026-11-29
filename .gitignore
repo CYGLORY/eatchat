@@ -1,0 +1,33 @@
+# 依赖
+node_modules/
+miniprogram_npm/
+
+# 构建产物
+coverage/
+dist/
+cloudfunctions/*/node_modules/
+cloudfunctions/*/index.js
+web-admin/vite.config.ts.timestamp-*.mjs
+web-admin/tsconfig.tsbuildinfo
+cloudfunctions/*.zip
+sourcemap.zip
+
+# 本地私有配置
+project.private.config.json
+.env
+.env.*
+!.env.example
+.cloudbase/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 数据导出与生产快照（严禁提交：含真实门店、博主与用户数据）
+exports/
+outputs/
+
+# 临时文件
+del.err
+del.log
+.codex-tmp/
